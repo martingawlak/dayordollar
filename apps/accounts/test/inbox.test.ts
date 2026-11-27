@@ -4,7 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { Inbox, inboxHttp, LOOKUP_MISSES_PER_DAY, NOTICES_PER_DAY, type Notice } from "../src/worker/inbox";
+import { Inbox, inboxHttp, LOOKUP_MISSES_PER_DAY, NOTICE_EVERY, NOTICES_PER_DAY, type Notice } from "../src/worker/inbox";
 import { d1, migrate } from "./sqlite";
 
 function setup() {
@@ -120,7 +120,7 @@ test("messages: empty, too long, to yourself", async () => {
   await rejects(inbox.send("sam", "mgc", { email: "SAM@example.com", body: "me" }), /That's you/);
 });
 
-test("one email per batch: none again until the Inbox is opened", async () => {
+test("at most one email a week per member, opened or not", async () => {
   const { inbox, sent, tick } = setup();
   await inbox.send("sam", "bandturo", { email: "jordan@example.com", body: "Hi" });
   await inbox.answer("jo", "sam", "accept"); // answering does not open the Inbox list
@@ -135,11 +135,15 @@ test("one email per batch: none again until the Inbox is opened", async () => {
   assert.match(n.html, /message request on Bandturo/);
   assert.match(n.html, /https:\/\/bandturo\.com\/account\/#inbox/);
   assert.equal(/two|three/.test(n.text), false, "the message text is not in the email");
+  assert.match(n.text, /at most one of these emails a week/);
   tick(1000);
-  await inbox.summary("jo");
-  tick(1000);
+  await inbox.summary("jo"); // opening the Inbox doesn't allow another one this week
+  tick(NOTICE_EVERY - 3000);
   await inbox.send("sam", "dayordollar", { to: "jo", body: "four" });
-  assert.equal(sent.length, 2);
+  assert.equal(sent.length, 1, "still the same week");
+  tick(2000);
+  await inbox.send("sam", "dayordollar", { to: "jo", body: "five" });
+  assert.equal(sent.length, 2, "a week later");
   assert.equal(sent[1].fromName, "DayorDollar");
   assert.match(sent[1].text, /sent you a message on DayorDollar/);
 });

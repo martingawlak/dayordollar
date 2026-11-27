@@ -9,9 +9,10 @@
  * - People are found by their email address, which is never shown to anyone.
  * - At most 3 new people a day (rolling 24 hours), and at most 10 "no member
  *   with that email" answers a day, so addresses can't be guessed in bulk.
- * - New-message notice by email: one when new messages arrive, then none until
- *   the person opens their Inbox; at most 60 a day across all members, so
- *   sign-in codes always fit in Resend's 100-a-day free plan.
+ * - New-message notice by email: at most one a week per member (Martin,
+ *   2026-11-27, replacing "one per batch until the Inbox is opened"); at most
+ *   60 a day across all members, so sign-in codes always fit in Resend's
+ *   100-a-day free plan.
  */
 import { brands } from "@mgc/brands";
 
@@ -30,6 +31,8 @@ export interface Stmt {
 export const NEW_PEOPLE_PER_DAY = 3;
 export const LOOKUP_MISSES_PER_DAY = 10;
 export const NOTICES_PER_DAY = 60;
+/** At most one notice email per member in this long. */
+export const NOTICE_EVERY = 7 * 24 * 60 * 60 * 1000;
 export const MAX_BODY = 4000;
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -124,10 +127,10 @@ export function noticeEmail(to: UserRow, from: Person, site: string, isRequest: 
 <p>Hi ${esc(first)},</p>
 <p><b>${esc(from.name)}</b> sent you ${what} on ${esc(b.name)}.</p>
 <p><a href="${b.inboxUrl}" style="display:inline-block;background:#c9a227;color:#232323;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:11px 22px;border-radius:999px">Open your Inbox</a></p>
-<p style="color:#777;font-size:13px">You get one email when new messages arrive. No more until you've opened your Inbox, however many come in.</p>
+<p style="color:#777;font-size:13px">You get at most one of these emails a week, however many messages come in.</p>
 <p style="color:#777;font-size:13px">Turn these emails off in your account, under Settings.</p>
 </div>`;
-  const text = `Hi ${first},\n\n${from.name} sent you ${what} on ${b.name}.\n\nOpen your Inbox: ${b.inboxUrl}\n\nYou get one email when new messages arrive. No more until you've opened your Inbox, however many come in.\nTurn these emails off in your account, under Settings.`;
+  const text = `Hi ${first},\n\n${from.name} sent you ${what} on ${b.name}.\n\nOpen your Inbox: ${b.inboxUrl}\n\nYou get at most one of these emails a week, however many messages come in.\nTurn these emails off in your account, under Settings.`;
   return { to: to.email, toName: displayName(to), fromName: b.fromName, fromAddress: b.fromAddress, subject: `${from.name} sent you a message`, html, text };
 }
 
@@ -166,7 +169,7 @@ export class Inbox {
     return this.db.prepare(`insert into member_inbox (user_id) values (?) on conflict (user_id) do nothing`).bind(id);
   }
 
-  /** Inbox list. Opening it also re-arms the email notice. */
+  /** Inbox list. Opening it records opened_at (no longer part of the notice rule). */
   async summary(meId: string) {
     const me = await this.me(meId);
     const t = this.now();
@@ -339,9 +342,9 @@ export class Inbox {
 
   private async maybeNotify(to: UserRow, from: Person, site: string, isRequest: boolean) {
     if (!this.deps.notify) return;
-    const st = await this.db.prepare(`select notify, opened_at, noticed_at from member_inbox where user_id = ?`).bind(to.id).first<{ notify: number; opened_at: number; noticed_at: number }>();
-    if (!st || !st.notify || st.noticed_at > st.opened_at) return;
+    const st = await this.db.prepare(`select notify, noticed_at from member_inbox where user_id = ?`).bind(to.id).first<{ notify: number; noticed_at: number }>();
     const t = this.now();
+    if (!st || !st.notify || t - st.noticed_at < NOTICE_EVERY) return;
     const day = new Date(t).toISOString().slice(0, 10);
     const sent = await this.db.prepare(`select sent from member_notice_day where day = ?`).bind(day).first<{ sent: number }>();
     if ((sent?.sent ?? 0) >= NOTICES_PER_DAY) return;
