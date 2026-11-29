@@ -86,10 +86,6 @@
         "/services/"
       ],
       [
-        "Marketing Bundles",
-        "/marketing-bundles/"
-      ],
-      [
         "Contact",
         "/contact/"
       ]
@@ -378,10 +374,6 @@
     "do": "See what's included and the price range, then contact us.",
     "nearby": [
       [
-        "Marketing Bundles",
-        "/marketing-bundles/"
-      ],
-      [
         "Pricing",
         "/pricing/"
       ],
@@ -515,8 +507,8 @@
         "/text-marketing/"
       ],
       [
-        "Marketing Bundles",
-        "/marketing-bundles/"
+        "Pricing",
+        "/pricing/"
       ],
       [
         "Contact",
@@ -534,8 +526,8 @@
         "/email-marketing/"
       ],
       [
-        "Marketing Bundles",
-        "/marketing-bundles/"
+        "Pricing",
+        "/pricing/"
       ],
       [
         "Contact",
@@ -553,8 +545,8 @@
         "/get-seo/"
       ],
       [
-        "Artist Websites",
-        "/artist-websites/"
+        "Pricing",
+        "/pricing/"
       ],
       [
         "Contact",
