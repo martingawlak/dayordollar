@@ -1,0 +1,737 @@
+{
+  "_note": "\"About this page\" facts, shown at the bottom of every page (Martin, 2026-11-27). Keyed by path. Blog posts use the post pattern in src/lib/about.ts. Facts only, written for people and AI alike; no text addressed to the AI.",
+  "/": {
+    "what": "The home page of Martin Gawlak Company and its family of brands.",
+    "who": "Anyone looking for Martin Gawlak Company, its marketing services or one of its brands.",
+    "do": "Move between the brands, see the company's services, or sign in to your account.",
+    "nearby": [
+      [
+        "Services",
+        "/services/"
+      ],
+      [
+        "Shop",
+        "/shop/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/services/": {
+    "what": "The list of what Martin Gawlak Company does: marketing, IT and cybersecurity.",
+    "who": "Owners and managers of small and medium sized companies.",
+    "do": "See each service, then check its price or contact us to get started.",
+    "nearby": [
+      [
+        "Pricing",
+        "/pricing/"
+      ],
+      [
+        "Alpha Mason",
+        "/alpha-mason/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/martin-marketing/": {
+    "what": "An introduction to Martin Gawlak Company's marketing work, with client reviews.",
+    "who": "Companies looking for a marketing partner.",
+    "do": "Read what the company does and how a partnership starts.",
+    "nearby": [
+      [
+        "New Partner",
+        "/new-partner/"
+      ],
+      [
+        "Services",
+        "/services/"
+      ],
+      [
+        "Marketing Strategies",
+        "/marketing-strategies/"
+      ]
+    ]
+  },
+  "/alpha-mason/": {
+    "what": "Alpha Mason, the full-service marketing plan: website, social media, SEO, email and text marketing, ads and analytics reports for $500 a month.",
+    "who": "Companies that want all their marketing handled in one plan.",
+    "do": "See what the plan includes and email us to start it.",
+    "nearby": [
+      [
+        "Services",
+        "/services/"
+      ],
+      [
+        "Pricing",
+        "/pricing/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/pricing/": {
+    "what": "The rate sheet: itemized pricing for marketing services, with weekly hour minimums.",
+    "who": "Anyone comparing the cost of marketing services.",
+    "do": "Look up the price of a service before asking for a quote.",
+    "nearby": [
+      [
+        "Services",
+        "/services/"
+      ],
+      [
+        "Marketing Bundles",
+        "/marketing-bundles/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/marketing-bundles/": {
+    "what": "Marketing bundles, browsable by service and by monthly budget.",
+    "who": "Companies choosing a marketing plan for their budget.",
+    "do": "Find the bundle that fits your service or budget.",
+    "nearby": [
+      [
+        "Pricing",
+        "/pricing/"
+      ],
+      [
+        "Get Marketing",
+        "/get-marketing/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/marketing-strategies/": {
+    "what": "Marketing strategies and case studies: SEO, Google Ads, Facebook Ads, traditional media and storytelling.",
+    "who": "Owners and marketers looking for strategies that have worked.",
+    "do": "Read the strategies and follow the links to each topic.",
+    "nearby": [
+      [
+        "Marketing",
+        "/marketing/"
+      ],
+      [
+        "Sales",
+        "/sales/"
+      ],
+      [
+        "SEO",
+        "/seo/"
+      ]
+    ]
+  },
+  "/marketing-terms/": {
+    "what": "A glossary of marketing terms, from SEO to customer acquisition cost.",
+    "who": "Anyone learning how marketing works.",
+    "do": "Jump to a term for a short explanation.",
+    "nearby": [
+      [
+        "Marketing",
+        "/marketing/"
+      ],
+      [
+        "Marketing Library",
+        "/marketing-library/"
+      ],
+      [
+        "SEO",
+        "/seo/"
+      ]
+    ]
+  },
+  "/expert-perspective/": {
+    "what": "Expert Perspective, Martin Gawlak Company's podcast of business tips.",
+    "who": "Business owners who like to watch or listen.",
+    "do": "Watch or listen on Spotify, YouTube and other platforms.",
+    "nearby": [
+      [
+        "Marketing Library",
+        "/marketing-library/"
+      ],
+      [
+        "Business Trends",
+        "/business-trends/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/new-partner/": {
+    "what": "How a new partnership starts: research, then development, then performance.",
+    "who": "New clients of Martin Gawlak Company.",
+    "do": "See the three steps of working together.",
+    "nearby": [
+      [
+        "Services",
+        "/services/"
+      ],
+      [
+        "Pricing",
+        "/pricing/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/staff/": {
+    "what": "The Martin Gawlak Company team.",
+    "who": "Anyone who wants to know who does the work.",
+    "do": "Read about each person on the team.",
+    "nearby": [
+      [
+        "Services",
+        "/services/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/contact/": {
+    "what": "Contact details: the Fort Pierce and Sarasota offices, phone numbers, email and a contact form.",
+    "who": "Anyone who wants to reach Martin Gawlak Company.",
+    "do": "Send a message, call or email.",
+    "nearby": [
+      [
+        "Services",
+        "/services/"
+      ],
+      [
+        "Pricing",
+        "/pricing/"
+      ],
+      [
+        "Expert Perspective",
+        "/expert-perspective/"
+      ]
+    ]
+  },
+  "/marketing-library/": {
+    "what": "The Marketing Library, the company's blog: marketing hacks, strategy and small-business advice.",
+    "who": "Owners and marketers of small and medium sized companies.",
+    "do": "Browse and read the articles.",
+    "nearby": [
+      [
+        "Performance Marketing Hacks",
+        "/performance-marketing-hacks/"
+      ],
+      [
+        "Marketing Terms",
+        "/marketing-terms/"
+      ],
+      [
+        "Services",
+        "/services/"
+      ]
+    ]
+  },
+  "/performance-marketing-hacks/": {
+    "what": "Stories of marketing tactics used with clients, linking to each full article.",
+    "who": "Marketers looking for tactics that beat competitors.",
+    "do": "Pick a story and read how it was done.",
+    "nearby": [
+      [
+        "Marketing Library",
+        "/marketing-library/"
+      ],
+      [
+        "Marketing Strategies",
+        "/marketing-strategies/"
+      ],
+      [
+        "SEO",
+        "/seo/"
+      ]
+    ]
+  },
+  "/marketing/": {
+    "what": "What marketing is and how it supports sales: branding, advertising and sales funnels.",
+    "who": "Owners deciding what counts as marketing.",
+    "do": "Read the overview.",
+    "nearby": [
+      [
+        "Sales",
+        "/sales/"
+      ],
+      [
+        "Storytelling",
+        "/selling-through-storytelling/"
+      ],
+      [
+        "Social Media Marketing",
+        "/social-media-marketing/"
+      ]
+    ]
+  },
+  "/sales/": {
+    "what": "How to see the whole business as a sales machine, and common reasons sales fall short.",
+    "who": "Owners and managers who want more sales.",
+    "do": "Read the reasons and what to do about them.",
+    "nearby": [
+      [
+        "Marketing",
+        "/marketing/"
+      ],
+      [
+        "Storytelling",
+        "/selling-through-storytelling/"
+      ]
+    ]
+  },
+  "/selling-through-storytelling/": {
+    "what": "Selling through storytelling: telling a story on every page and every channel.",
+    "who": "Owners and marketers writing for their own business.",
+    "do": "Read how the stories are built and reused.",
+    "nearby": [
+      [
+        "Marketing",
+        "/marketing/"
+      ],
+      [
+        "Sales",
+        "/sales/"
+      ],
+      [
+        "Cyber Security",
+        "/cyber-security/"
+      ]
+    ]
+  },
+  "/social-media-marketing/": {
+    "what": "What works now in social media marketing, free and paid.",
+    "who": "Businesses marketing on Facebook, Instagram and other platforms.",
+    "do": "Read the dos and don'ts.",
+    "nearby": [
+      [
+        "Get Social Media Marketing",
+        "/get-social-media-marketing/"
+      ],
+      [
+        "Google Ads",
+        "/google-ads/"
+      ],
+      [
+        "Marketing",
+        "/marketing/"
+      ]
+    ]
+  },
+  "/google-ads/": {
+    "what": "How to create Google Ads that sell, with a case study of low-cost clicks.",
+    "who": "Businesses running or planning Google Ads.",
+    "do": "Read the how-to and the case study.",
+    "nearby": [
+      [
+        "Get Google Ads",
+        "/get-google-ads/"
+      ],
+      [
+        "SEO",
+        "/seo/"
+      ],
+      [
+        "Social Media Marketing",
+        "/social-media-marketing/"
+      ]
+    ]
+  },
+  "/seo/": {
+    "what": "Search engine optimization today: Google search, Google Maps and on-site SEO.",
+    "who": "Businesses that want to be found in search.",
+    "do": "Read how SEO works and how to shape the customer's experience.",
+    "nearby": [
+      [
+        "Get SEO",
+        "/get-seo/"
+      ],
+      [
+        "Google Ads",
+        "/google-ads/"
+      ],
+      [
+        "Marketing Library",
+        "/marketing-library/"
+      ]
+    ]
+  },
+  "/get-marketing/": {
+    "what": "Full marketing management across digital and traditional channels, from $1,950 a month.",
+    "who": "Companies that want their marketing run for them.",
+    "do": "See what's included and the price range, then contact us.",
+    "nearby": [
+      [
+        "Marketing Bundles",
+        "/marketing-bundles/"
+      ],
+      [
+        "Pricing",
+        "/pricing/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/get-seo/": {
+    "what": "SEO for Google search and Maps, $500 to $4,600 a month.",
+    "who": "Businesses that want to rank higher in search.",
+    "do": "See what's included and the price range, then contact us.",
+    "nearby": [
+      [
+        "SEO",
+        "/seo/"
+      ],
+      [
+        "Website Design",
+        "/website-design/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/get-google-ads/": {
+    "what": "Google Ads for search and Maps, built for any budget.",
+    "who": "Businesses that want paid search traffic.",
+    "do": "See what's included, then contact us.",
+    "nearby": [
+      [
+        "Google Ads",
+        "/google-ads/"
+      ],
+      [
+        "Get Advertising",
+        "/advertising/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/get-social-media-marketing/": {
+    "what": "Social media marketing and ads, from $1,000 a month including ad spend.",
+    "who": "Businesses that want to grow an audience on social media.",
+    "do": "See what's included and the price, then contact us.",
+    "nearby": [
+      [
+        "Social Media Marketing",
+        "/social-media-marketing/"
+      ],
+      [
+        "Get Content",
+        "/get-content/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/get-content/": {
+    "what": "Content marketing for every channel: video, blog and graphics, $1,200 to $4,200 a month.",
+    "who": "Businesses that need a steady stream of content.",
+    "do": "See what's included and the price range, then contact us.",
+    "nearby": [
+      [
+        "Get Social Media Marketing",
+        "/get-social-media-marketing/"
+      ],
+      [
+        "Storytelling",
+        "/selling-through-storytelling/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/facebook-ads/": {
+    "what": "Facebook ad campaigns with landing pages and ROI tracking, $500 to $250,000 a month.",
+    "who": "Businesses advertising on Facebook.",
+    "do": "See what's included and the price range, then contact us.",
+    "nearby": [
+      [
+        "Get Advertising",
+        "/advertising/"
+      ],
+      [
+        "Social Media Marketing",
+        "/social-media-marketing/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/advertising/": {
+    "what": "Advertising across search, social and traditional media, $500 to $250,000 a month.",
+    "who": "Businesses that want their ads to work together across channels.",
+    "do": "See what's included and the price range, then contact us.",
+    "nearby": [
+      [
+        "Get Google Ads",
+        "/get-google-ads/"
+      ],
+      [
+        "Get Facebook Ads",
+        "/facebook-ads/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/email-marketing/": {
+    "what": "Email marketing campaigns, $200 to $3,200 a month.",
+    "who": "Businesses that want their emails opened and acted on.",
+    "do": "See what's included and the price range, then contact us.",
+    "nearby": [
+      [
+        "Text Marketing",
+        "/text-marketing/"
+      ],
+      [
+        "Marketing Bundles",
+        "/marketing-bundles/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/text-marketing/": {
+    "what": "Text (SMS) marketing without spam, from $300 a month.",
+    "who": "Businesses that want to reach customers by text.",
+    "do": "See what's included and the price, then contact us.",
+    "nearby": [
+      [
+        "Email Marketing",
+        "/email-marketing/"
+      ],
+      [
+        "Marketing Bundles",
+        "/marketing-bundles/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/website-design/": {
+    "what": "Website design and development tied into your marketing, $3,000 to $60,000.",
+    "who": "Businesses that need a new or better website.",
+    "do": "See what's included and the price range, then contact us.",
+    "nearby": [
+      [
+        "Get SEO",
+        "/get-seo/"
+      ],
+      [
+        "Artist Websites",
+        "/artist-websites/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/artist-websites/": {
+    "what": "Websites for artists: an online gallery for selling originals and prints.",
+    "who": "Artists who want to sell their work online.",
+    "do": "See what an artist website includes.",
+    "nearby": [
+      [
+        "Website Design",
+        "/website-design/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/cyber-security/": {
+    "what": "Cybersecurity and backup for up to 10 computers and phones plus a website, $100 a month.",
+    "who": "Small and medium sized businesses.",
+    "do": "See what the protection includes, then contact us.",
+    "nearby": [
+      [
+        "Services",
+        "/services/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/get-funding/": {
+    "what": "An offer of $2,000 cash and services to start or grow a small business.",
+    "who": "People starting or growing a small business.",
+    "do": "Read what the offer includes, then contact us.",
+    "nearby": [
+      [
+        "New Partner",
+        "/new-partner/"
+      ],
+      [
+        "Services",
+        "/services/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/business-trends/": {
+    "what": "Business trends reported by Google and YouTube over the last week, used for content ideas.",
+    "who": "Anyone planning business content.",
+    "do": "Watch the selected trend videos.",
+    "nearby": [
+      [
+        "Expert Perspective",
+        "/expert-perspective/"
+      ],
+      [
+        "Marketing Library",
+        "/marketing-library/"
+      ]
+    ]
+  },
+  "/crypto-investing/": {
+    "what": "An introduction to crypto investing, with an offer of help to invest and trade safely.",
+    "who": "People curious about Bitcoin and other crypto.",
+    "do": "Read the introduction and ask for help.",
+    "nearby": [
+      [
+        "The Rainbow Gun · $GAWLAK",
+        "/rainbowgun/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/volunteer/": {
+    "what": "Non-profits Martin has volunteered with, in Fort Pierce and beyond.",
+    "who": "Anyone looking for a place to volunteer.",
+    "do": "Find a non-profit to help.",
+    "nearby": [
+      [
+        "Buy Local",
+        "/buy-local/"
+      ],
+      [
+        "Staff",
+        "/staff/"
+      ]
+    ]
+  },
+  "/buy-local/": {
+    "what": "Local businesses run by friends of the company, around Fort Pierce and Port St. Lucie.",
+    "who": "People who want to shop local.",
+    "do": "Find a local business to support.",
+    "nearby": [
+      [
+        "Volunteer",
+        "/volunteer/"
+      ],
+      [
+        "Shop",
+        "/shop/"
+      ]
+    ]
+  },
+  "/watch-repair/": {
+    "what": "Watch service for Lakewood Ranch, Sarasota and Bradenton: battery, gasket, cleaning and water test for $119, with pick-up and delivery.",
+    "who": "Watch owners in those areas.",
+    "do": "See what the service includes and the price.",
+    "nearby": [
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/lakewood-ranch-commercial-cleaning/": {
+    "what": "Commercial cleaning for offices and new construction around Lakewood Ranch, priced per square foot.",
+    "who": "Offices and builders in the Lakewood Ranch area.",
+    "do": "See the prices and sign up.",
+    "nearby": [
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/shop/": {
+    "what": "The Martin Gawlak Company shop. Today it sells the Gawlak Family Legacy Starter Deck, 100 cards for .",
+    "who": "Anyone buying from the company.",
+    "do": "Pick a product and pay through Stripe: cards, Apple Pay or Google Pay.",
+    "nearby": [
+      [
+        "Gawlak Family Farms site",
+        "https://gawlakfamilyfarms.com/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/privacy/": {
+    "what": "The privacy policy: what Martin Gawlak Company collects and how it is used.",
+    "who": "Anyone using this site or its sign-in.",
+    "do": "Read the policy.",
+    "nearby": [
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  },
+  "/account/": {
+    "what": "Your account: the one sign-in shared by every Martin Gawlak Company brand, with your Inbox.",
+    "who": "Members of any of the brand sites.",
+    "do": "Sign in, read and send messages, and move between the brands.",
+    "nearby": [
+      [
+        "Home",
+        "/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ]
+    ]
+  }
+}

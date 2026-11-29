@@ -156,6 +156,18 @@ input, textarea {
 .product .prose { padding: 0; }
 
 /* Footer: Astra's three light-grey columns, then the copyright line. */
+/* "About this page": facts for people and AI, just above the footer. */
+.about-page { background: var(--bg-alt); border-top: 1px solid var(--line); padding: 1.75rem 0; font-size: 0.95rem; }
+.about-page h2 { font-family: var(--font-head); color: var(--heading); font-size: 1.35rem; margin: 0 0 0.9rem; }
+.about-page dl { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.5rem 1.25rem; margin: 0; max-width: 60rem; }
+.about-page dt { color: var(--muted); }
+.about-page dd { margin: 0; }
+.about-page a { color: var(--link); }
+@media (max-width: 600px) {
+  .about-page dl { grid-template-columns: 1fr; gap: 0.15rem; }
+  .about-page dd { margin-bottom: 0.6rem; }
+}
+
 .site-footer { background: var(--footer); color: var(--ink); padding: 3rem 0 0; }
 .site-footer a { color: var(--ink); text-decoration: none; }
 .site-footer a:hover { color: var(--accent); }

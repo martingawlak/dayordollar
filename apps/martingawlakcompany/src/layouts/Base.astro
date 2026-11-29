@@ -1,6 +1,8 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import AboutThisPage from "../components/AboutThisPage.astro";
+import { aboutFor, type About } from "../lib/about";
 import "../styles/global.css";
 
 interface Props {
@@ -8,8 +10,11 @@ interface Props {
   description?: string;
   image?: string | null;
   type?: "website" | "article";
+  /** "About this page" facts; by default looked up by path in src/data/about.json. */
+  about?: About | null;
 }
 const { title, description, image, type = "website" } = Astro.props;
+const about = Astro.props.about !== undefined ? Astro.props.about : aboutFor(Astro.url.pathname);
 const fullTitle = title === "Martin Gawlak Company" ? title : `${title} | Martin Gawlak Company`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site) : undefined;
@@ -46,6 +51,7 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     <main id="main">
       <slot />
     </main>
+    {about && <AboutThisPage about={about} />}
     <Footer />
   </body>
 </html>

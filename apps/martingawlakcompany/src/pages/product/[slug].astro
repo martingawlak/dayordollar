@@ -7,8 +7,14 @@ export function getStaticPaths() {
   return allProducts.map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 const { product } = Astro.props as { product: Product };
+const about = {
+  what: `${product.name}, for sale in the Martin Gawlak Company shop at ${formatPrice(product.priceCents)}.`,
+  who: "Anyone buying from the company.",
+  do: "Buy it through Stripe: cards, Apple Pay or Google Pay.",
+  nearby: [["Shop", "/shop/"], ["Contact", "/contact/"]] as [string, string][],
+};
 ---
-<Base title={product.name} description={product.description || summarize({ description: null, excerpt: product.summary, content: product.content })} image={product.image}>
+<Base title={product.name} description={product.description || summarize({ description: null, excerpt: product.summary, content: product.content })} image={product.image} about={about}>
   <article class="wrap section product">
     {product.image && <img src={product.image} alt={product.name}>}
     <div class="prose">

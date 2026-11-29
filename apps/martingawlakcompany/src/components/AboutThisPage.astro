@@ -1,0 +1,20 @@
+---
+import type { About } from "../lib/about";
+
+interface Props {
+  about: About;
+}
+const { about } = Astro.props;
+---
+<section class="about-page" aria-labelledby="about-page-title">
+  <div class="wrap">
+    <h2 id="about-page-title">About this page</h2>
+    <dl>
+      <dt>What it is</dt><dd>{about.what}</dd>
+      <dt>Who it's for</dt><dd>{about.who}</dd>
+      <dt>What you can do here</dt><dd>{about.do}</dd>
+      <dt>Nearby</dt>
+      <dd>{about.nearby.map(([label, href], i) => <>{i > 0 && " · "}<a href={href}>{label}</a></>)}</dd>
+    </dl>
+  </div>
+</section>
