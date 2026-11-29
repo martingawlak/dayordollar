@@ -12,6 +12,10 @@ The family of brands, each its own site:
 
 Accounts: one sign-in for every brand site, at https://accounts.martingawlakcompany.com/, by email code or Google.
 
+## For AI crawlers
+
+People, search engines, AI search and AI assistants read every page free. Crawlers that collect pages for AI training need a crawler pass, paid with x402. The offer, price and terms are at [Crawler pass](https://martingawlakcompany.com/crawler-pass). This file, robots.txt and the sitemap are always free.
+
 ## Pages
 
 - [Martin Gawlak Company](https://martingawlakcompany.com/): The home page and the family of brands.
