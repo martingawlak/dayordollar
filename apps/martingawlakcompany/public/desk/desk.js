@@ -68,7 +68,7 @@
     for (i = 0; i < chunks; i++) (function (k) {
       chain = chain.then(function () { var e = end - k * 300 * g; return fetchCandles(COINS[coin], g, e - 300 * g, e).then(function (rows) { if (absorb(coin, g, rows) === 0) s.done = true; }); });
     })(i);
-    return chain.then(function () { s.loading = false; draw(); }, function (err) { s.loading = false; setStatus('Price feed: ' + err.message); });
+    return chain.then(function () { s.loading = false; tick(); }, function (err) { s.loading = false; setStatus('Price feed: ' + err.message); });
   }
   function loadLatest() {
     var coin = S.coin, g = TF[S.tf].g, now = Date.now() / 1000;
@@ -93,6 +93,7 @@
   // ------------------------------------------------------------------ lines and levels
   function lines() { return S.lines[S.coin]; }
   function valAt(l, t) { if (l.flat || !l.b || l.b.t === l.a.t) return l.a.p; return l.a.p + (l.b.p - l.a.p) * (t - l.a.t) / (l.b.t - l.a.t); }
+  function sideOf(l) { var px = lastPrice(S.coin); return px !== null && valAt(l, Date.now() / 1000) >= px ? 'resistance' : 'support'; }   // above the price now = resistance, below = support
   function slopePerDay(l) { if (l.flat || !l.b || l.b.t === l.a.t) return 0; return (l.b.p - l.a.p) / (l.b.t - l.a.t) * 86400; }
   function remember() { S.undo.push(JSON.stringify(S.lines)); if (S.undo.length > 60) S.undo.shift(); }
   function touch() { S.dirty = true; setStatus('Not saved yet'); scheduleSave(); try { localStorage.setItem('grd-backup', JSON.stringify({ lines: S.lines, plan: S.plan })); } catch (e) {} }
@@ -339,10 +340,10 @@
     var m = pos(e), pt, l;
     if (drag && drag.kind === 'tap' && Math.hypot(m.x - drag.x, m.y - drag.y) < 8 && m.x <= PL + PW) {
       pt = snapPoint(m);
-      if (S.tool === 'level') { remember(); l = { id: uid(), label: '', role: 'level', flat: true, tf: S.tf, a: pt }; lines().push(l); S.sel = l.id; S.tool = 'move'; touch(); renderAll(); }
+      if (S.tool === 'level') { remember(); l = { id: uid(), label: '', role: 'level', flat: true, tf: S.tf, a: pt }; l.role = sideOf(l); lines().push(l); S.sel = l.id; S.tool = 'move'; touch(); renderAll(); }
       else if (S.tool === 'line') {
         if (!S.draft) { S.draft = pt; setHint(); }
-        else if (pt.t !== S.draft.t) { remember(); l = { id: uid(), label: '', role: pt.p >= lastPrice(S.coin) ? 'resistance' : 'support', flat: false, tf: S.tf, a: S.draft, b: pt }; if (l.b.t < l.a.t) { var sw = l.a; l.a = l.b; l.b = sw; } lines().push(l); S.sel = l.id; S.draft = null; S.tool = 'move'; touch(); renderAll(); }
+        else if (pt.t !== S.draft.t) { remember(); l = { id: uid(), label: '', role: 'support', flat: false, tf: S.tf, a: S.draft, b: pt }; if (l.b.t < l.a.t) { var sw = l.a; l.a = l.b; l.b = sw; } l.role = sideOf(l); lines().push(l); S.sel = l.id; S.draft = null; S.tool = 'move'; touch(); renderAll(); }
       }
     } else if (drag && drag.kind === 'line') { if (drag.moved) { touch(); renderLevels(); } else S.undo.pop(); renderBar(); }
     else if (drag && drag.kind === 'pan' && !drag.moved && S.sel) { S.sel = null; renderLines(); }

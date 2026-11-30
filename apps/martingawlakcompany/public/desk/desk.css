@@ -17,7 +17,8 @@
 #grd-root .grd-chartwrap { position: relative; background: var(--paper); border: 1px solid var(--ink); }
 #grd-root canvas { display: block; width: 100%; touch-action: none; cursor: crosshair; }
 #grd-root .grd-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
-@media (max-width: 1100px) { #grd-root .grd-cols { grid-template-columns: minmax(0, 1fr); } }
+/* side by side only on a very wide screen: the lines table needs its full width so no button is cut off */
+@media (max-width: 1750px) { #grd-root .grd-cols { grid-template-columns: minmax(0, 1fr); } }
 #grd-root section { background: var(--paper); border: 1px solid var(--ink); padding: 10px 12px 12px; }
 #grd-root section h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; padding: 0; }
 #grd-root section p.grd-note { color: var(--grey); margin: 0 0 8px; }
