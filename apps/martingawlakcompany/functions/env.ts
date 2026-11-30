@@ -12,5 +12,9 @@ export interface Env extends SsoEnv {
   /** The accounts Worker's private Mailer entrypoint (Cloudflare Email Sending). */
   /** The accounts Worker's private Members entrypoint: the shared Inbox (functions/account-panel.ts). */
   INBOX?: AccountsBinding;
+  /** The Range Desk (/desk/, functions/desk-lib.ts): the emails allowed in, comma-separated. Unset = nobody. */
+  DESK_ADMINS?: string;
+  /** The Range Desk's drawings. Unset: the page keeps them in the browser only. */
+  DESK?: KVNamespace;
   MAILER: { contact(m: { name: string; email: string; phone: string; message: string }): Promise<boolean> };
 }

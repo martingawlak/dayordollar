@@ -1,0 +1,54 @@
+/* The Range Desk (/desk/). Monochrome: black, white, one grey. Color only on the candles. */
+#grd-root { --ink: #000; --paper: #fff; --grey: #8a8a8a; color: var(--ink); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; max-width: 1500px; }
+#grd-root * { box-sizing: border-box; }
+#grd-root h1 { font-size: 20px; font-weight: 600; margin: 6px 0 2px; padding: 0; }
+#grd-root .grd-sub { color: var(--grey); margin: 0 0 10px; }
+#grd-root .grd-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 0 0 8px; }
+#grd-root .grd-group { display: inline-flex; border: 1px solid var(--ink); }
+#grd-root .grd-group button { border: 0; border-right: 1px solid var(--ink); }
+#grd-root .grd-group button:last-child { border-right: 0; }
+#grd-root button { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 5px 10px; font: inherit; cursor: pointer; border-radius: 0; min-height: 30px; }
+#grd-root button:hover { background: #eee; }
+#grd-root button.on { background: var(--ink); color: var(--paper); }
+#grd-root button:disabled { color: var(--grey); border-color: var(--grey); cursor: default; background: var(--paper); }
+#grd-root label.grd-check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+#grd-root .grd-status { color: var(--grey); margin-left: auto; }
+#grd-root .grd-hint { color: var(--grey); min-height: 19px; margin: 0 0 4px; }
+#grd-root .grd-chartwrap { position: relative; background: var(--paper); border: 1px solid var(--ink); }
+#grd-root canvas { display: block; width: 100%; touch-action: none; cursor: crosshair; }
+#grd-root .grd-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
+@media (max-width: 1100px) { #grd-root .grd-cols { grid-template-columns: minmax(0, 1fr); } }
+#grd-root section { background: var(--paper); border: 1px solid var(--ink); padding: 10px 12px 12px; }
+#grd-root section h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; padding: 0; }
+#grd-root section p.grd-note { color: var(--grey); margin: 0 0 8px; }
+#grd-root .grd-scroll { overflow-x: auto; }
+#grd-root table { border-collapse: collapse; width: 100%; }
+#grd-root th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--ink); padding: 4px 6px 4px 0; white-space: nowrap; }
+#grd-root td { padding: 4px 6px 4px 0; border-bottom: 1px solid #ddd; vertical-align: middle; white-space: nowrap; }
+#grd-root tr.sel td { background: #f1f1f1; }
+#grd-root input[type="text"], #grd-root input[type="number"], #grd-root select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--grey); border-radius: 0; padding: 3px 5px; min-height: 28px; max-width: 100%; box-shadow: none; }
+#grd-root input:focus, #grd-root select:focus { border-color: var(--ink); outline: 1px solid var(--ink); box-shadow: none; }
+#grd-root input.grd-price { width: 96px; text-align: right; font-variant-numeric: tabular-nums; }
+#grd-root input.grd-time { width: 132px; font-variant-numeric: tabular-nums; }
+#grd-root input.grd-label { width: 130px; }
+#grd-root input.grd-small { width: 62px; text-align: right; }
+#grd-root input.bad { border-color: var(--ink); background: #eee; text-decoration: line-through; }
+#grd-root .grd-num { font-variant-numeric: tabular-nums; text-align: right; }
+#grd-root .grd-empty { color: var(--grey); padding: 6px 0; }
+#grd-root dl.grd-levels { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; margin: 0 0 10px; align-items: center; }
+#grd-root dl.grd-levels dt { font-weight: 600; }
+#grd-root dl.grd-levels dd { margin: 0; }
+#grd-root dl.grd-levels dd.grd-from { color: var(--grey); }
+#grd-root .grd-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 12px; margin: 8px 0 10px; }
+#grd-root .grd-settings label { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+#grd-root .grd-ladders { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#grd-root .grd-ladders h3 { font-size: 13px; margin: 0 0 2px; font-weight: 600; }
+#grd-root details { margin-top: 10px; }
+#grd-root summary { cursor: pointer; font-weight: 600; }
+#grd-root textarea { width: 100%; height: 160px; font: 12px/1.4 Consolas, Menlo, monospace; border: 1px solid var(--grey); border-radius: 0; margin-top: 6px; }
+#grd-root .grd-vp button { padding: 2px 8px; min-height: 24px; margin-left: 6px; }
+
+/* the page around the desk (it is its own page, not the site's theme) */
+body.grd-page { margin: 0; padding: 14px 16px 40px; background: #f4f4f4; }
+body.grd-page .grd-top { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #8a8a8a; margin: 0 0 6px; }
+body.grd-page .grd-top a { color: #000; }

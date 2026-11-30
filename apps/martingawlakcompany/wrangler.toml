@@ -10,6 +10,14 @@ pages_build_output_dir = "./dist"
 
 [vars]
 SSO_ISSUER = "https://accounts.martingawlakcompany.com/api/auth"
+# The Range Desk (/desk/): who may open it. Comma-separated emails, as proven by the shared sign-in.
+DESK_ADMINS = "hello@martingawlakcompany.com"
+
+# The Range Desk's drawings (namespace "DESK", created 2026-11-30). Without this binding the page still
+# works and keeps its lines in the browser only.
+[[kv_namespaces]]
+binding = "DESK"
+id = "29513e52d2da4641a9e042ca57db49c1"
 
 # Contact-form mail goes through the accounts Worker (Cloudflare Email Sending).
 [[services]]
