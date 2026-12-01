@@ -7,13 +7,12 @@ import type { Env } from "../../env";
  *
  *   GET  /desk/api/state               the saved drawings, or { state: null }
  *   POST /desk/api/state[?log=1]       save; writes a dated copy when ten minutes have passed or log=1
- *   GET  /desk/api/log                 the dated copies, oldest first (the last 100)
+ *   GET  /desk/api/log                 every dated copy, oldest first (what the practice run reads)
  *   GET  /desk/api/candles?product=ETH-USD&granularity=900&start=<unix>&end=<unix>
  *                                      public Coinbase candles, for a browser that cannot reach Coinbase itself
  */
 const MAX_BYTES = 200_000;
 const LOG_EVERY_SECONDS = 600;
-const LOG_KEEP_SECONDS = 400 * 86400;
 const PRODUCTS = ["ETH-USD", "BTC-USD"];
 const GRANULARITIES = [300, 900, 3600, 86400];
 
@@ -32,9 +31,12 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
 
   if (request.method === "GET" && op === "log") {
     if (!env.DESK) return json({ log: [], storage: false });
-    const listed = await env.DESK.list({ prefix: "log:", limit: 1000 });
-    const keys = listed.keys.map((k) => k.name).sort().slice(-100);
-    const log = (await Promise.all(keys.map((k) => env.DESK!.get(k, "json")))).filter(Boolean);
+    // one key a month ("logm:2026-11", a list); the first few copies were one key each ("log:<unix>")
+    const names = (await env.DESK.list({ prefix: "log", limit: 1000 })).keys.map((k) => k.name).sort();
+    const keys = [...names.filter((n) => n.startsWith("log:")).slice(-20), ...names.filter((n) => n.startsWith("logm:")).slice(-24)];
+    const parts = await Promise.all(keys.map((k) => env.DESK!.get<unknown>(k, "json")));
+    const log = parts.flatMap((p) => (Array.isArray(p) ? p : p ? [p] : [])) as { t: number }[];
+    log.sort((x, y) => x.t - y.t);
     return json({ log, storage: true });
   }
 
@@ -54,7 +56,10 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
     state.unlogged = !!prev?.unlogged || drawingsOf(prev) !== drawingsOf(state);
     let logged = false;
     if (state.unlogged && (url.searchParams.get("log") === "1" || now - state.loggedAt >= LOG_EVERY_SECONDS)) {
-      await env.DESK.put(`log:${String(now).padStart(12, "0")}`, JSON.stringify({ t: now, by: admin.id, lines: state.lines, plan: state.plan }), { expirationTtl: LOG_KEEP_SECONDS });
+      const month = `logm:${new Date(now * 1000).toISOString().slice(0, 7)}`;
+      const copies = (await env.DESK.get<unknown[]>(month, "json")) ?? [];
+      copies.push({ t: now, by: admin.id, lines: state.lines, plan: state.plan });
+      await env.DESK.put(month, JSON.stringify(copies));
       state.loggedAt = now;
       state.unlogged = false;
       logged = true;

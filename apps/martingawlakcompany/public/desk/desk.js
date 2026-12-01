@@ -5,7 +5,7 @@
   'use strict';
   var root = document.getElementById('grd-root');
   if (!root) return;
-  var CFG = window.GRD || {}, HDR = CFG.headers || {};
+  var CFG = window.GRD || {}, HDR = CFG.headers || {}, CORE = window.GRDCore;   // desk-core.js: the arithmetic, shared with the practice run
   var TF = { '5m': { sec: 300, g: 300, k: 1 }, '15m': { sec: 900, g: 900, k: 1 }, '1h': { sec: 3600, g: 3600, k: 1 }, '4h': { sec: 14400, g: 3600, k: 4 }, '1d': { sec: 86400, g: 86400, k: 1 } };
   var COINS = { ETH: 'ETH-USD', BTC: 'BTC-USD' };
   var ROLES = ['support', 'resistance', 'break', 'level', 'note'];
@@ -92,38 +92,14 @@
 
   // ------------------------------------------------------------------ lines and levels
   function lines() { return S.lines[S.coin]; }
-  function valAt(l, t) { if (l.flat || !l.b || l.b.t === l.a.t) return l.a.p; return l.a.p + (l.b.p - l.a.p) * (t - l.a.t) / (l.b.t - l.a.t); }
+  function valAt(l, t) { return CORE.valAt(l, t); }
   function sideOf(l) { var px = lastPrice(S.coin); return px !== null && valAt(l, Date.now() / 1000) >= px ? 'resistance' : 'support'; }   // above the price now = resistance, below = support
-  function slopePerDay(l) { if (l.flat || !l.b || l.b.t === l.a.t) return 0; return (l.b.p - l.a.p) / (l.b.t - l.a.t) * 86400; }
+  function slopePerDay(l) { return CORE.slopePerDay(l); }
   function remember() { S.undo.push(JSON.stringify(S.lines)); if (S.undo.length > 60) S.undo.shift(); }
   function touch() { S.dirty = true; setStatus('Not saved yet'); scheduleSave(); try { localStorage.setItem('grd-backup', JSON.stringify({ lines: S.lines, plan: S.plan })); } catch (e) {} }
 
-  function levelsNow() {
-    var now = Date.now() / 1000, px = lastPrice(S.coin), plan = S.plan[S.coin], out = { px: px, bottom: null, top: null, brk: null, from: {} }, ls = lines(), i, p;
-    if (px !== null) for (i = 0; i < ls.length; i++) {
-      p = valAt(ls[i], now);
-      if ((ls[i].role === 'support' || ls[i].role === 'level') && p <= px && (out.bottom === null || p > out.bottom)) { out.bottom = p; out.from.bottom = ls[i].label || ls[i].role; }
-      if ((ls[i].role === 'resistance' || ls[i].role === 'level') && p >= px && (out.top === null || p < out.top)) { out.top = p; out.from.top = ls[i].label || ls[i].role; }
-      if (ls[i].role === 'break' && (out.brk === null || p > out.brk)) { out.brk = p; out.from.brk = ls[i].label || 'break line'; }
-    }
-    if (num(plan.bottom) !== null) { out.bottom = num(plan.bottom); out.from.bottom = 'typed'; }
-    if (num(plan.top) !== null) { out.top = num(plan.top); out.from.top = 'typed'; }
-    if (num(plan.brk) !== null) { out.brk = num(plan.brk); out.from.brk = 'typed'; }
-    return out;
-  }
-  function ladder(lv) {                              // the buy and sell levels inside the range
-    var plan = S.plan[S.coin], out = { buys: [], sells: [] }, w, n, zt, zb, i, first, total, m, lo, hi, sum, size;
-    if (lv.bottom === null || lv.top === null || !(lv.top > lv.bottom)) return out;
-    w = lv.top - lv.bottom; n = Math.max(1, Math.round(plan.buys)); first = plan.first; total = Math.max(first, plan.total);
-    zt = lv.bottom + w * plan.buyZone / 100;
-    m = 1;                                           // each piece is m times the one before, so the pieces add up to `total`
-    if (n > 1 && total > first * n) { lo = 1; hi = 50; for (i = 0; i < 60; i++) { m = (lo + hi) / 2; sum = first * (Math.pow(m, n) - 1) / (m - 1); if (sum > total) hi = m; else lo = m; } }
-    size = first;
-    for (i = 0; i < n; i++) { out.buys.push({ p: n === 1 ? zt : zt - (zt - lv.bottom) * i / (n - 1), pct: n > 1 && total <= first * n ? total / n : size }); size *= m; }
-    n = Math.max(1, Math.round(plan.sells)); zb = lv.top - w * plan.sellZone / 100;
-    for (i = 0; i < n; i++) out.sells.push({ p: n === 1 ? lv.top : zb + (lv.top - zb) * i / (n - 1), pct: 100 / n });
-    return out;
-  }
+  function levelsNow() { return CORE.levelsAt(lines(), S.plan[S.coin], Date.now() / 1000, lastPrice(S.coin)); }
+  function ladder(lv) { return CORE.ladder(S.plan[S.coin], lv); }   // the buy and sell levels inside the range
 
   // ------------------------------------------------------------------ layout
   var title = el('h1', { text: 'Range Desk' });
@@ -490,10 +466,73 @@
     return fetchJson(CFG.rest + 'state', { credentials: 'same-origin', headers: HDR }).then(function (r) { if (r && r.storage === false) { noStorage = true; setStatus('Kept in this browser only (the site has no storage for the desk yet)'); } adopt(r && r.state ? r.state : backup); }, function () { adopt(backup); setStatus('Could not load saved lines. Showing this browser\'s copy.'); });
   }
 
+  // ------------------------------------------------------------------ the practice run (pretend money; the rules are in desk-core.js)
+  var secPractice = el('section', { class: 'grd-practice' }), practiceBusy = false, practiceLast = null, practiceHave = {};
+  root.appendChild(secPractice);
+  function loadRange(coin, g, from, to) {            // every candle of size g between two moments
+    var chain = Promise.resolve(), a;
+    for (a = Math.floor(from / g) * g; a < to; a += 300 * g) (function (start) {
+      chain = chain.then(function () { return fetchCandles(COINS[coin], g, start, Math.min(start + 300 * g, to + g)).then(function (rows) { absorb(coin, g, rows); }); });
+    })(a);
+    return chain;
+  }
+  function runPractice() {
+    if (practiceBusy) return;
+    practiceBusy = true; renderPractice(null, 'Working it out…');
+    var getLog = CFG.rest ? fetchJson(CFG.rest + 'log', { credentials: 'same-origin', headers: HDR }) : Promise.resolve({ log: [], storage: false });
+    getLog.then(function (r) {
+      var log = (r && r.log) || [], now = Math.floor(Date.now() / 1000), results = [], chain = Promise.resolve();
+      Object.keys(COINS).forEach(function (coin) {
+        var snaps = log.map(function (e) { return { t: e.t, lines: (e.lines && e.lines[coin]) || [], plan: (e.plan && e.plan[coin]) || defPlan() }; }), first = null, i;
+        for (i = 0; i < snaps.length; i++) if (snaps[i].lines.length) { first = snaps[i].t; break; }
+        chain = chain.then(function () {
+          if (first === null) { results.push(CORE.practice({ coin: coin, snapshots: snaps, candles: [] })); return null; }
+          var from = Math.max(first - 900, now - 60 * 86400), have = practiceHave[coin], known = have && have.from <= from;
+          return loadRange(coin, 300, known ? have.to - 900 : from, now).then(function () {
+            practiceHave[coin] = { from: known ? have.from : from, to: now };
+            results.push(CORE.practice({ coin: coin, snapshots: snaps, candles: series(coin, '5m').filter(function (c) { return c.t >= from; }) }));
+          });
+        });
+      });
+      return chain.then(function () { practiceBusy = false; renderPractice(results, r && r.storage === false ? 'The site has no storage for the desk, so there are no dated drawings to run on.' : null); draw(); });
+    }).catch(function (e) { practiceBusy = false; renderPractice(null, 'Could not run it (' + e.message + ').'); });
+  }
+  function signed(x) { return (x >= 0 ? '+' : '−') + money(Math.abs(x)); }
+  function cells(tag, arr) { return el('tr', {}, arr.map(function (c, i) { return el(tag, { class: i ? 'grd-num' : null, text: c }); })); }
+  function renderPractice(results, message) {
+    if (results) practiceLast = results;
+    secPractice.textContent = '';
+    secPractice.appendChild(el('h2', { text: 'Practice run' }));
+    secPractice.appendChild(el('p', { class: 'grd-note', text: 'Pretend money: $10,000 for each coin, trading the levels above over real prices since your first saved drawing. It uses your lines as they were saved at each moment, never later ones. Nothing here is real, and nothing is sent to the bot.' }));
+    var again = btn('Run again', false, runPractice); again.disabled = practiceBusy;
+    secPractice.appendChild(el('p', { class: 'grd-note' }, [again, '  ', message || (practiceLast ? 'Worked out at ' + etString(Date.now() / 1000).slice(11) + ' ET.' : '')]));
+    (practiceLast || []).forEach(function (r) {
+      var t = r.totals;
+      secPractice.appendChild(el('h3', { text: r.coin }));
+      if (t.days) {
+        secPractice.appendChild(el('p', {}, ['Banked ' + signed(t.banked) + ' (' + t.bankedPct.toFixed(2) + '% of the money) over ' + t.days + (t.days === 1 ? ' day' : ' days') + ': ' + t.avgDayPct.toFixed(2) + '% a day on average. The 0.5% goal was met on ' + t.goalDays + ' of ' + t.days + '. ' +
+          (t.units > 0 ? 'It holds ' + t.holdingPct.toFixed(1) + '% of the money in ' + r.coin + ' at an average of ' + money(t.avgCost) + ' (price ' + money(t.price) + '), ' + signed(t.paper) + ' on paper. ' : 'It holds nothing right now. ') +
+          'All told it is worth ' + money(t.worth) + ' (' + (t.worthPct >= 0 ? '+' : '−') + Math.abs(t.worthPct).toFixed(2) + '%).']));
+        var body = el('tbody');
+        r.days.slice(-30).reverse().forEach(function (d) { body.appendChild(cells('td', [d.date, String(d.buys), String(d.sells), String(d.cuts), signed(d.banked), d.bankedPct.toFixed(2) + '%', d.goal ? 'met' : '–', d.holdingPct.toFixed(1) + '%', signed(d.paper), money(d.worth)])); });
+        secPractice.appendChild(el('div', { class: 'grd-scroll' }, [el('table', {}, [el('thead', {}, [cells('th', ['Day (New York)', 'Buys', 'Sells', 'Cuts', 'Banked', 'Of the money', '0.5% goal', 'Held at the close', 'Open pieces, on paper', 'Worth'])]), body])]));
+        if (r.trades.length) {
+          var tb = el('tbody');
+          r.trades.slice(-12).reverse().forEach(function (x) {
+            var what = x.kind === 'buy' ? 'Bought' : x.kind === 'sell' ? 'Sold' : x.kind === 'cut' ? 'Cut (break)' : x.kind === 'resume' ? 'Back in: new drawing' : 'Standing aside (break)';
+            tb.appendChild(cells('td', [etString(x.t).slice(5), what, x.tag, money(x.px), x.usd ? money(x.usd) : '–', x.kind === 'sell' || x.kind === 'cut' ? signed(x.pnl) : '–', x.kind === 'buy' || x.kind === 'sell' ? (x.resting ? 'resting order' : 'at the open, 0.05% fee') : '–']));
+          });
+          secPractice.appendChild(el('details', {}, [el('summary', { text: 'Latest moves (' + Math.min(12, r.trades.length) + ' of ' + r.trades.length + ')' }), el('div', { class: 'grd-scroll' }, [el('table', {}, [el('thead', {}, [cells('th', ['When', 'What', 'Level', 'Price', 'Amount', 'Profit', 'How'])]), tb])])]));
+        }
+      }
+      if (r.notes.length) secPractice.appendChild(el('ul', {}, r.notes.map(function (n) { return el('li', { text: n }); })));
+    });
+  }
+
   // ------------------------------------------------------------------ go
   function renderAll() { renderBar(); setHint(); renderLines(); renderLevels(); draw(); }
   function tick() { draw(); liveCells(); liveLevels(); }
   window.addEventListener('resize', function () { size(); draw(); });
   size();
-  load().then(function () { resetView(); renderAll(); ensureData(); setInterval(loadLatest, 15000); setInterval(tick, 5000); });
+  load().then(function () { resetView(); renderAll(); ensureData(); setInterval(loadLatest, 15000); setInterval(tick, 5000); runPractice(); setInterval(runPractice, 300000); });
 })();

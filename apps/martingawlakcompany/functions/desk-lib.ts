@@ -5,9 +5,9 @@
  * Who is an admin: a signed-in member (the shared accounts service) whose proven email is listed in the
  * DESK_ADMINS variable (comma-separated). No variable, nobody: the desk is closed by default.
  *
- * Where it is kept: the DESK KV namespace. "state" is the current drawings and settings; "log:<unix>" is a
- * dated copy (at most one every ten minutes, and one when the page is left), so a practice run can later use
- * what was drawn at the time. Without the DESK binding the page still works and keeps its lines in the browser.
+ * Where it is kept: the DESK KV namespace. "state" is the current drawings and settings; "logm:<year-month>"
+ * is that month's dated copies (at most one every ten minutes, and one when the page is left), so the practice
+ * run on the page uses what was drawn at the time and never a later drawing. Without the DESK binding the page still works and keeps its lines in the browser.
  */
 import { getSessionUser, type SessionUser } from "@mgc/sso";
 import type { Env } from "./env";
