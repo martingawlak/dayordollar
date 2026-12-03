@@ -1,0 +1,4 @@
+# The resume has Martin's phone and the babyzoragawlak.com password:
+# anyone with the link can download it, but search engines don't list it.
+/resume/*
+  X-Robots-Tag: noindex
