@@ -19,7 +19,7 @@ const html=`<!DOCTYPE html><html><head><style>
 @page{size:11in 8.5in;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
 .page{width:11in;height:8.5in;display:grid;grid-template-columns:repeat(4,2.75in);grid-template-rows:repeat(2,4.25in);page-break-after:always;overflow:hidden}
-.cell{display:flex;align-items:center;justify-content:center;text-align:center;padding:.2in;border:0.5px dashed #bbb}
+.cell{display:flex;align-items:center;justify-content:center;text-align:center;padding:.25in;border:0.5px dashed #bbb}
 .cell span{font-family:L;font-size:var(--fs,40pt);white-space:normal;line-height:1.15;-webkit-text-stroke:${STROKE} #000;font-weight:${WEIGHT};letter-spacing:${SPACING};color:#000;overflow-wrap:normal}
 .probe{position:absolute;white-space:nowrap;-webkit-text-stroke:${STROKE} #000;letter-spacing:${SPACING}}</style></head><body>${pages}</body></html>`;
 (async()=>{
