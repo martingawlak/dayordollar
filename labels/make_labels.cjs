@@ -7,22 +7,28 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let pages='';
 for(let i=0;i<names.length;i+=8){
   const cells=Array.from({length:8},(_,j)=>names[i+j]);
-  pages+='<div class="page">'+cells.map(n=>`<div class="cell"><span>${n?esc(n.toUpperCase()):''}</span></div>`).join('')+'</div>';
+  pages+='<div class="page">'+cells.map(n=>`<div class="cell"><span>${n?esc(n.toUpperCase()).split(" ").join("<br>"):''}</span></div>`).join('')+'</div>';
 }
 const html=`<!DOCTYPE html><html><head><style>
 @font-face{font-family:L;src:url(data:font/ttf;base64,${font})}
 @page{size:11in 8.5in;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
 .page{width:11in;height:8.5in;display:grid;grid-template-columns:repeat(4,2.75in);grid-template-rows:repeat(2,4.25in);page-break-after:always;overflow:hidden}
-.cell{display:flex;align-items:center;justify-content:center;text-align:center;padding:.35in;border:0.5px dashed #bbb}
-.cell span{font-family:L;font-size:var(--fs,40pt);line-height:1.15;-webkit-text-stroke:2.4px #000;color:#000;overflow-wrap:normal}
-</style></head><body>${pages}</body></html>`;
+.cell{display:flex;align-items:center;justify-content:center;text-align:center;padding:.2in;border:0.5px dashed #bbb}
+.cell span{font-family:L;font-size:var(--fs,40pt);white-space:normal;line-height:1.15;-webkit-text-stroke:2.4px #000;color:#000;overflow-wrap:normal}
+.probe{position:absolute;white-space:nowrap;-webkit-text-stroke:2.4px #000}</style></head><body>${pages}</body></html>`;
 (async()=>{
   const b=await chromium.launch(),p=await b.newPage();
   await p.setContent(html);await p.evaluate(()=>document.fonts.ready);
-  // shrink text until each name fits its label without breaking words
-  await p.evaluate(()=>{for(const c of document.querySelectorAll('.cell')){const s=c.firstChild;let f=40;s.style.setProperty('--fs',f+'pt');
-    while(f>12&&(s.scrollWidth>c.clientWidth-50||s.offsetHeight>c.clientHeight-50||[...s.textContent.split(' ')].some(w=>{const t=document.createElement('span');t.style.cssText=getComputedStyle(s).cssText;t.style.font=getComputedStyle(s).font;t.style.position='absolute';t.textContent=w;document.body.appendChild(t);const r=t.offsetWidth>c.clientWidth-50;t.remove();return r}))){f-=1;s.style.setProperty('--fs',f+'pt')}}});
+  // one uniform size: the largest at which every word of every name fits its label
+  await p.evaluate(()=>{
+    const cells=[...document.querySelectorAll('.cell')].filter(c=>c.textContent.trim());
+    const fits=f=>{document.documentElement.style.setProperty('--fs',f+'pt');
+      return cells.every(c=>{const s=c.firstChild,w=c.clientWidth-parseFloat(getComputedStyle(c).paddingLeft)*2-6;
+        const t=document.createElement('span');t.className='probe';t.style.font=getComputedStyle(s).font;document.body.appendChild(t);
+        const ok=s.innerText.split(/\s+/).every(x=>{t.textContent=x;return t.offsetWidth<=w});t.remove();
+        return ok&&s.offsetHeight<=c.clientHeight*0.8})};
+    let f=40;while(f>10&&!fits(f))f-=0.5;console.log(f);return f});
   await p.pdf({path:outF,width:'11in',height:'8.5in',printBackground:true,margin:{top:0,right:0,bottom:0,left:0}});
   await p.screenshot({path:outF.replace(/\.pdf$/,'.png'),clip:{x:0,y:0,width:1056,height:816}});
   await b.close();console.log(names.length,'labels,',Math.ceil(names.length/8),'page(s) ->',outF);
