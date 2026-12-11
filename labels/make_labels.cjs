@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 const [,,inF='names.txt',outF='labels.pdf']=process.argv;
 const names=fs.readFileSync(inF,'utf8').split('\n').map(s=>s.trim()).filter(Boolean);
-const font=fs.readFileSync(path.join(__dirname,'GloriaHallelujah.ttf')).toString('base64');
+const font=fs.readFileSync(path.join(__dirname,'Delius-Regular.ttf')).toString('base64');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let pages='';
 for(let i=0;i<names.length;i+=8){
@@ -15,7 +15,7 @@ const html=`<!DOCTYPE html><html><head><style>
 *{margin:0;padding:0;box-sizing:border-box}
 .page{width:11in;height:8.5in;display:grid;grid-template-columns:repeat(4,2.75in);grid-template-rows:repeat(2,4.25in);page-break-after:always;overflow:hidden}
 .cell{display:flex;align-items:center;justify-content:center;text-align:center;padding:.35in;border:0.5px dashed #bbb}
-.cell span{font-family:L;font-size:var(--fs,40pt);line-height:1.15;-webkit-text-stroke:1.2px #000;color:#000;overflow-wrap:normal}
+.cell span{font-family:L;font-size:var(--fs,40pt);line-height:1.15;color:#000;overflow-wrap:normal}
 </style></head><body>${pages}</body></html>`;
 (async()=>{
   const b=await chromium.launch(),p=await b.newPage();
