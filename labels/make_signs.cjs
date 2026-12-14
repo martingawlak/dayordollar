@@ -14,7 +14,7 @@ const CAP=0.81; // Oswald cap height / em
 const SIGNS={
   sale:[['25% OFF',.5],['EVERYTHING',.2]],
   grand_opening:[['GRAND OPENING',.2],['25% OFF',.42],['EVERYTHING',.16]],
-  pipes:[['HAND-HELD',.17],['GLASS PIPES',.17],{size:'3" & UNDER',price:'$10.50',h:.12},{size:'4"',price:'$14.50',h:.12},{size:'5"',price:'$16.50',h:.12}],
+  pipes:[['HAND-HELD',.13],['HAND-BLOWN',.13],['GLASS PIPES',.13],{size:'3" & UNDER',price:'$12.50',h:.12},{size:'4"',price:'$14.50',h:.12},{size:'5"',price:'$16.50',h:.12}],
 };
 const body=items=>items.map(it=>Array.isArray(it)
   ?`<div class="ln" data-h="${it[1]}"><span class="rb">${it[0]}</span></div>`
