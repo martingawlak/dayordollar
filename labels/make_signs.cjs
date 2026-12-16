@@ -15,16 +15,16 @@ const SIGNS={
   sale:[['25% OFF',.5],['EVERYTHING',.2]],
   grand_opening:[['GRAND OPENING',.2],['25% OFF',.42],['EVERYTHING',.16]],
   pipes:[['HAND-HELD',.13],['HAND-BLOWN',.13],['GLASS PIPES',.13],{size:'3" & UNDER',price:'$12.50',h:.12},{size:'4"',price:'$14.50',h:.12},{size:'5"',price:'$16.50',h:.12}],
-  munchies:[['MARTY’S VERIFIED MUNCHIES',.45,'badge']],
+  munchies:[['MARTY’S VERIFIED MUNCHIES',.9,'badge']],
 };
-const ONE_UP_ONLY=['munchies'];
+const ONE_UP_ONLY=['munchies']; // printed as a strip across the top third of the page, one cut
 // blue "verified" badge: scalloped seal with a white check
 const BADGE=(()=>{let d='';for(let i=0;i<=240;i++){const a=i/240*Math.PI*2,r=10.6*(1+.075*Math.cos(8*a));d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(2)+','+(Math.sin(a)*r).toFixed(2)}
   return `<svg class="badge" viewBox="-12 -12 24 24"><path d="${d}Z" fill="#1d9bf0"/><path d="M-4.9,.3 L-1.5,3.7 L5.2,-3.6" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`})();
 const body=items=>items.map(it=>Array.isArray(it)
   ?`<div class="ln" data-h="${it[1]}"><span class="rb">${it[0]}</span>${it[2]==='badge'?BADGE:''}</div>`
   :`<div class="row" data-h="${it.h}"><span class="rb">${it.size}</span><i class="lead"></i><span class="rb">${it.price}</span></div>`).join('');
-const card=(items,top)=>`<div class="cell">${top?ORN_TOP:''}<div class="txt">${body(items)}</div>${ORN}</div>`;
+const card=(items,top,strip)=>strip?`<div class="cell"><div class="txt">${body(items)}</div></div>`:`<div class="cell">${top?ORN_TOP:''}<div class="txt">${body(items)}</div>${ORN}</div>`;
 const html=(items,up4,wide)=>`<!DOCTYPE html><html><head><style>
 @font-face{font-family:L;src:url(data:font/ttf;base64,${font});font-weight:100 900}
 @page{size:11in 8.5in;margin:0}
@@ -41,11 +41,11 @@ const html=(items,up4,wide)=>`<!DOCTYPE html><html><head><style>
 .four .txt{gap:.07in}
 .ln{width:100%;display:flex;justify-content:center;align-items:center;gap:.18em}
 .badge{width:1.05em;height:1.05em;flex:none;display:block}
-.wide .cell{padding:.5in .25in}
+.wide .cell{height:${(8.5/3).toFixed(4)}in;padding:.25in;border-bottom:.5px dashed #aaa}
 .row{width:78%;display:flex;align-items:flex-end}
 .lead{flex:1;margin:0 .25em .05em;border-bottom:.09em dotted #b58a2e;align-self:flex-end}
 .rb{font-family:L;font-weight:400;letter-spacing:.04em;line-height:1;white-space:nowrap;display:inline-block}
-</style></head><body><div class="page ${up4?'four':'one'}${wide?' wide':''}">${up4?card(items,0).repeat(4):card(items,1)}</div></body></html>`;
+</style></head><body><div class="page ${up4?'four':'one'}${wide?' wide':''}">${up4?card(items,0).repeat(4):card(items,1,wide)}</div></body></html>`;
 
 (async()=>{
   const b=await chromium.launch(),p=await b.newPage({viewport:{width:1056,height:816}});
