@@ -41,9 +41,9 @@ const html=(items,up4,wide,corner)=>`<!DOCTYPE html><html><head><style>
 .four{padding:.25in;display:grid;grid-template-columns:repeat(2,5.25in);grid-template-rows:repeat(2,4in)}
 .four .cell{padding:.25in;border:.5px dashed #aaa}
 .cell{display:flex;flex-direction:column;align-items:center;position:relative}
-.seal{position:absolute;top:.45in;width:1.35in;height:1.35in}
-.seal.l{left:.6in;transform:rotate(-12deg)}.seal.r{right:.6in;transform:rotate(12deg)}
-.four .seal{top:.2in;width:.8in;height:.8in}.four .seal.l{left:.25in}.four .seal.r{right:.25in}
+.seal{position:absolute;top:.4in;width:2.1in;height:2.1in}
+.seal.l{left:.5in;transform:rotate(-12deg)}.seal.r{right:.5in;transform:rotate(12deg)}
+.four .seal{top:.07in;width:1in;height:1in}.four .seal.l{left:.12in}.four .seal.r{right:.12in}
 .was{font-size:.62em;align-self:flex-end}
 .hdr{align-items:flex-end;margin-bottom:-.08in}.hdr .sp{flex:1}
 .hc{font-family:L;font-weight:400;font-size:.42em;letter-spacing:.14em;color:#6b4e12;text-align:center;display:block;flex:none}
