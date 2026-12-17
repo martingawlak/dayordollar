@@ -28,7 +28,7 @@ const SEAL=([a,b],cls)=>{let d='';for(let i=0;i<=240;i++){const t=i/240*Math.PI*
   `<text y="-.2" text-anchor="middle" font-family="L" font-size="6.3" fill="#fff" stroke="#4a3510" stroke-width=".5" paint-order="stroke" letter-spacing=".1">${a}</text><text y="5.9" text-anchor="middle" font-family="L" font-size="4.4" fill="#fff" stroke="#4a3510" stroke-width=".45" paint-order="stroke" letter-spacing=".4">${b}</text></svg>`};
 const body=items=>items.map(it=>Array.isArray(it)
   ?`<div class="ln" data-h="${it[1]}"><span class="rb">${it[0]}</span>${it[2]==='badge'?BADGE:''}</div>`
-  :`<div class="row" data-h="${it.h}"><span class="rb">${it.size}</span><i class="lead"></i>${it.was?`<span class="rb was">${it.was}</span>`:''}<span class="rb">${it.price}</span></div>`).join('');
+  :`<div class="row" data-h="${it.h}"><span class="rb">${it.size}</span><i class="lead"></i>${it.was?`<span class="rb tag">WAS</span><span class="rb was">${it.was}</span><span class="rb tag now">NOW</span>`:''}<span class="rb">${it.price}</span></div>`).join('');
 const card=(items,top,strip,corner)=>strip?`<div class="cell"><div class="txt">${body(items)}</div></div>`:`<div class="cell">${corner?SEAL(corner,'l')+SEAL(corner,'r'):''}${top?ORN_TOP:''}<div class="txt">${body(items)}</div>${ORN}</div>`;
 const html=(items,up4,wide,corner)=>`<!DOCTYPE html><html><head><style>
 @font-face{font-family:L;src:url(data:font/ttf;base64,${font});font-weight:100 900}
@@ -42,7 +42,8 @@ const html=(items,up4,wide,corner)=>`<!DOCTYPE html><html><head><style>
 .seal{position:absolute;top:.45in;width:1.35in;height:1.35in}
 .seal.l{left:.6in;transform:rotate(-12deg)}.seal.r{right:.6in;transform:rotate(12deg)}
 .four .seal{top:.2in;width:.8in;height:.8in}.four .seal.l{left:.25in}.four .seal.r{right:.25in}
-.was{font-size:.62em;margin-right:.35em;align-self:flex-end}
+.was{font-size:.62em;align-self:flex-end}
+.tag{font-size:.5em;align-self:flex-end}
 .orn{height:auto;display:block;flex:none;width:3.4in}
 .orn.top{transform:scaleY(-1);width:2.4in}
 .four .orn{width:2.7in}
@@ -51,7 +52,7 @@ const html=(items,up4,wide,corner)=>`<!DOCTYPE html><html><head><style>
 .ln{width:100%;display:flex;justify-content:center;align-items:center;gap:.18em}
 .badge{width:1.05em;height:1.05em;flex:none;display:block}
 .wide .cell{height:${(8.5/3).toFixed(4)}in;padding:.25in;border-bottom:.5px dashed #aaa}
-.row{width:88%;display:flex;align-items:flex-end}
+.row{width:94%;display:flex;align-items:flex-end}
 .lead{flex:1;margin:0 .25em .05em;border-bottom:.09em dotted #b58a2e;align-self:flex-end}
 .rb{font-family:L;font-weight:400;letter-spacing:.04em;line-height:1;white-space:nowrap;display:inline-block}
 </style></head><body><div class="page ${up4?'four':'one'}${wide?' wide':''}">${up4?card(items,0,0,corner).repeat(4):card(items,1,wide,corner)}</div></body></html>`;
@@ -75,8 +76,8 @@ const html=(items,up4,wide,corner)=>`<!DOCTYPE html><html><head><style>
         const t=s.innerText,w=s.offsetWidth,capH=font.tables.os2.sCapHeight*sc,h=Math.ceil(capH);let d='';
         const gl=font.stringToGlyphs(t);let tw=0;gl.forEach((g,j)=>{tw+=g.advanceWidth*sc+(j<gl.length-1?sp+font.getKerningValue(g,gl[j+1])*sc:0)});
         let x=(w-tw)/2;gl.forEach((g,j)=>{d+=g.getPath(x,capH,px).toPathData(2);x+=g.advanceWidth*sc+sp+(j<gl.length-1?font.getKerningValue(g,gl[j+1])*sc:0)});
-        const id='rb'+(k++),svg=document.createElementNS(NS,'svg');svg.setAttribute('width',w);svg.setAttribute('height',h+2);svg.setAttribute('viewBox',`0 -1 ${w} ${h+2}`);svg.style.display='block';svg.style.overflow='visible';svg.style.flex='none';if(s.classList.contains('was'))svg.style.marginRight=(px*.35)+'px';
-        svg.innerHTML=`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${w}" y1="0" y2="0">`+RB.map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join('')+`</linearGradient></defs><path d="${d}" fill="${s.classList.contains('was')?'#8a8a8a':`url(#${id})`}"/>`+(s.classList.contains('was')?`<line x1="-2" x2="${w+2}" y1="${h*.55}" y2="${h*.45}" stroke="#d93a37" stroke-width="${Math.max(1.5,h*.09)}" stroke-linecap="round"/>`:'');
+        const id='rb'+(k++),svg=document.createElementNS(NS,'svg');svg.setAttribute('width',w);svg.setAttribute('height',h+2);svg.setAttribute('viewBox',`0 -1 ${w} ${h+2}`);svg.style.display='block';svg.style.overflow='visible';svg.style.flex='none';if(s.classList.contains('was')||s.classList.contains('tag'))svg.style.marginRight=(px*(s.classList.contains('tag')?.5:.6))+'px';
+        svg.innerHTML=`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${w}" y1="0" y2="0">`+RB.map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join('')+`</linearGradient></defs><path d="${d}" fill="${s.classList.contains('now')?'#d93a37':s.classList.contains('was')||s.classList.contains('tag')?'#8a8a8a':`url(#${id})`}"/>`+(s.classList.contains('was')?`<line x1="-2" x2="${w+2}" y1="${h*.55}" y2="${h*.45}" stroke="#d93a37" stroke-width="${Math.max(1.5,h*.09)}" stroke-linecap="round"/>`:'');
         s.replaceWith(svg)}},font);
     const out=path.join(__dirname,`sign_${name}${up4?'_4up':''}.pdf`);
     await p.pdf({path:out,width:'11in',height:'8.5in',printBackground:true,margin:{top:0,right:0,bottom:0,left:0}});
