@@ -1,5 +1,5 @@
 // Usage: node make_pickcard.cjs
-// NFL weekly pick card, black and white, two 5.5 x 8.5 in cards per US Letter landscape page with a center cut line.
+// NFL weekly pick card, black and white, one full US Letter portrait sheet.
 // Edit WEEK, GAMES and MONDAY for a new week.
 const path=require('path'),{chromium}=require('playwright');
 const WEEK=15;
@@ -23,26 +23,25 @@ const card=`<div class="card">
   <div class="foot"><div>3 Combo Only<br>Use 1-${GAMES.length+MONDAY.length}</div><div>Tie Breaker <i class="blank w1"></i></div></div>
 </div>`;
 const html=`<!DOCTYPE html><html><head><style>
-@page{size:11in 8.5in;margin:0}
+@page{size:8.5in 11in;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Carlito,Calibri,'Liberation Sans',Arial,sans-serif;font-weight:700;color:#111}
-.page{width:11in;height:8.5in;display:flex}
-.card{width:5.5in;height:8.5in;padding:.45in .5in;display:flex;flex-direction:column}
-.card+.card{border-left:.5px dashed #999}
-.top{display:flex;justify-content:space-between;align-items:flex-end;font-size:9.5pt;margin-bottom:3pt}
+.page{width:8.5in;height:11in;display:flex}
+.card{width:8.5in;height:11in;padding:.5in;display:flex;flex-direction:column;justify-content:center}
+.top{display:flex;justify-content:space-between;align-items:flex-end;font-size:14pt;margin-bottom:5pt}
 .blank{display:inline-block;border-bottom:1px solid #111;height:1em;vertical-align:baseline}
-.w2{width:1.1in}.w1{width:.75in}
+.w2{width:2.2in}.w1{width:1.3in}
 table{width:100%;border-collapse:collapse;table-layout:fixed;border:2px solid #111}
-td{border:1.5px solid #111;text-align:center;height:.37in;font-size:15pt;white-space:nowrap;overflow:hidden}
-tr.hd td{height:.2in;font-size:7.5pt;border-bottom:2px solid #111}
-tr.mn td{font-size:15pt;border-top:2px solid #111;border-bottom:2px solid #111}
-.foot{display:flex;justify-content:space-between;align-items:flex-start;font-size:9.5pt;margin-top:5pt;line-height:1.5}
-</style></head><body><div class="page">${card}${card}</div></body></html>`;
+td{border:1.5px solid #111;text-align:center;height:.53in;font-size:23pt;white-space:nowrap;overflow:hidden}
+tr.hd td{height:.3in;font-size:11pt;border-bottom:2px solid #111}
+tr.mn td{font-size:23pt;border-top:2px solid #111;border-bottom:2px solid #111}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;font-size:14pt;margin-top:8pt;line-height:1.5}
+</style></head><body><div class="page">${card}</div></body></html>`;
 (async()=>{
-  const b=await chromium.launch(),p=await b.newPage({viewport:{width:1056,height:816}});
+  const b=await chromium.launch(),p=await b.newPage({viewport:{width:816,height:1056}});
   await p.setContent(html);await p.evaluate(()=>document.fonts.ready);
   const out=path.join(__dirname,`nfl_week${WEEK}_pick_cards.pdf`);
-  await p.pdf({path:out,width:'11in',height:'8.5in',printBackground:true,margin:{top:0,right:0,bottom:0,left:0}});
+  await p.pdf({path:out,width:'8.5in',height:'11in',printBackground:true,margin:{top:0,right:0,bottom:0,left:0}});
   await p.screenshot({path:out.replace(/\.pdf$/,'.png')});
   await b.close();console.log('->',out);
 })();
