@@ -14,7 +14,7 @@ const CAP=0.81; // Oswald cap height / em
 const SIGNS={
   sale:[['25% OFF',.5],['EVERYTHING',.2]],
   grand_opening:[['GRAND OPENING',.2],['25% OFF',.42],['EVERYTHING',.16]],
-  pipes:[['HAND-HELD',.13],['HAND-BLOWN',.13],['TOBACCO PIPES',.13],{size:'3" & UNDER',was:'$12.50',price:'$9.38',h:.12},{size:'4"',was:'$14.50',price:'$10.88',h:.12},{size:'5"',was:'$16.50',price:'$12.38',h:.12}],
+  pipes:[['HAND-HELD',.13],['HAND-BLOWN',.13],['TOBACCO PIPES',.13],{size:'3" & UNDER',was:'$12.50',price:'$9.35',h:.12},{size:'4"',was:'$14.50',price:'$10.75',h:.12},{size:'5"',was:'$16.50',price:'$12.35',h:.12}],
   munchies:[['MARTY’S VERIFIED MUNCHIES',.9,'badge']],
 };
 const CORNERS={pipes:['25%','OFF']}; // small seal badges in the top corners
