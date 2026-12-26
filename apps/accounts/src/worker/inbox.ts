@@ -112,6 +112,7 @@ export function siteBrand(site: string) {
     bandturo: ["Bandturo", "bandturo"],
     dayordollar: ["DayorDollar", "dayordollar"],
     fppm: ["Fort Pierce Purple Martins", "fppm"],
+    deaddreams: ["Dead Dreams Booking", "deaddreams"],
   };
   const [fromName, local] = sender[b.id] ?? sender.mgc;
   return { id: b.id, name: b.name, fromName, fromAddress: `${local}@martingawlakcompany.com`, inboxUrl: `${origin}/account/#inbox` };

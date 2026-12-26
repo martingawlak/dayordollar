@@ -31,7 +31,7 @@ if (host && !host.shadowRoot) {
     ["fppm", "FPPM", "https://fppm.us/", COINS + "fppm.png"],
     ["gff", "Farm", "https://gawlakfamilyfarms.com/", "https://gawlakfamilyfarms.com/wp-content/uploads/2024/03/GawlakFamilyFarmsLogo-300x159.png", "fit"],
   ];
-  const SITE_NAMES = { mgc: "Martin Gawlak Company", bandturo: "Bandturo", dayordollar: "DayorDollar", gff: "Gawlak Family Farms", fppm: "Fort Pierce Purple Martins", babyzora: "BabyZoraGawlak.com" };
+  const SITE_NAMES = { mgc: "Martin Gawlak Company", bandturo: "Bandturo", dayordollar: "DayorDollar", gff: "Gawlak Family Farms", fppm: "Fort Pierce Purple Martins", babyzora: "BabyZoraGawlak.com", deaddreams: "Dead Dreams Booking" };
   const COLORS = ["#2aa198", "#5b6ee1", "#9b59b6", "#ef8a5b", "#d9534f", "#3b8ed0", "#8a6d3b"];
 
   if (!document.querySelector("link[data-mgc-fonts]")) {
