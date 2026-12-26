@@ -25,3 +25,6 @@
 # The farm lives on its own site (the GFF plugin is on gawlakfamilyfarms.com)
 /gawlak-family-farms    https://gawlakfamilyfarms.com/  302
 /gawlak-family-farms/   https://gawlakfamilyfarms.com/  302
+# Sunrise City Time Machine moved to Bandturo (its card checkout stays here: functions/api/checkout.ts)
+/timetravelers    https://bandturo.com/timetravelers/  301
+/timetravelers/   https://bandturo.com/timetravelers/  301
