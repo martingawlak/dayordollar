@@ -2,12 +2,15 @@ import { getSessionUser } from "@mgc/sso";
 import products from "../../src/data/products.json";
 import type { Env } from "../env";
 import { customerForAccount } from "../../src/lib/stripe";
+import { nightLabel, nightOf } from "../../src/lib/thursday";
 
 /**
  * POST /api/checkout  (form fields: slug, quantity)
  * GET  /api/checkout?slug=...  (plain links to a product)
  * Creates a Stripe Checkout Session for one catalog item and redirects to it.
  * Prices always come from the catalog file, never from the browser.
+ * Sunrise City Time Machine items (event: "time-machine") are for the next
+ * Thursday, worked out here (src/lib/thursday.ts), never sent by the browser.
  */
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const form = await request.formData();
@@ -25,18 +28,26 @@ async function checkout(request: Request, env: Env, slug: unknown, qty: unknown)
   const quantity = Math.min(Math.max(parseInt(String(qty ?? "1"), 10) || 1, 1), 20);
 
   const origin = new URL(request.url).origin;
+  const night = product.event === "time-machine" ? nightOf() : null;
   const params = new URLSearchParams({
     mode: "payment",
-    success_url: `${origin}/checkout/success/?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: sameOriginReferer(request, origin) ?? `${origin}/product/${product.slug}/`,
+    success_url: night
+      ? `${origin}/timetravelers/?paid=${night}&session_id={CHECKOUT_SESSION_ID}`
+      : `${origin}/checkout/success/?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: sameOriginReferer(request, origin) ?? (night ? `${origin}/timetravelers/` : `${origin}/product/${product.slug}/`),
     "line_items[0][quantity]": String(quantity),
     "line_items[0][price_data][currency]": product.currency,
     "line_items[0][price_data][unit_amount]": String(product.priceCents),
-    "line_items[0][price_data][product_data][name]": product.name,
+    "line_items[0][price_data][product_data][name]": night ? `${product.name} · ${nightLabel(night)}` : product.name,
     "line_items[0][price_data][product_data][metadata][sku]": product.sku,
     "metadata[sku]": product.sku,
     "metadata[site]": "martingawlakcompany.com",
   });
+  if (night) {
+    params.set("metadata[event_date]", night);
+    params.set("payment_intent_data[metadata][event_date]", night);
+    params.set("payment_intent_data[metadata][sku]", product.sku);
+  }
   if (product.summary) params.set("line_items[0][price_data][product_data][description]", product.summary);
   if (product.image) params.set("line_items[0][price_data][product_data][images][0]", `${origin}${product.image}`);
   if (product.shipping) params.set("shipping_address_collection[allowed_countries][0]", "US");

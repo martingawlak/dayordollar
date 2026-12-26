@@ -20,7 +20,8 @@ export type Product = (typeof products)[number];
 
 export const allPages = pages as Entry[];
 export const allPosts = posts as Entry[];
-export const allProducts = (products as Product[]).filter((p) => p.active);
+/** The shop's items. Event tickets (with an `event`) sell on their own pages, e.g. /timetravelers/. */
+export const allProducts = (products as Product[]).filter((p) => p.active && !p.event);
 
 export const formatPrice = (cents: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
