@@ -2,7 +2,7 @@
  * Sunrise City Time Machine runs every Thursday at Guadalajara's, Fort Pierce.
  * /timetravelers/ always sells the next night: a Thursday's sales stay open
  * until 1:30 AM Friday, Fort Pierce time, then roll over to the next Thursday.
- * The same rule is inlined in public/timetravelers/index.html; keep them alike.
+ * The same rule is inlined in bandturo.com/timetravelers/ (that repo: src/weekly.ts and the page); keep them alike.
  */
 const ZONE = "America/New_York";
 const CUTOFF_MINUTES = 90; // 1:30 AM Friday
