@@ -10,7 +10,7 @@ import { nightLabel, nightOf } from "../../src/lib/thursday";
  * Creates a Stripe Checkout Session for one catalog item and redirects to it.
  * Prices always come from the catalog file, never from the browser.
  * Sunrise City Time Machine items (event: "time-machine") are for the next
- * Thursday, worked out here (src/lib/thursday.ts), never sent by the browser.
+ * Thursday (their page is bandturo.com/timetravelers/), worked out here (src/lib/thursday.ts), never sent by the browser.
  */
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const form = await request.formData();
@@ -19,26 +19,28 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const params = new URL(request.url).searchParams;
-  return checkout(request, env, params.get("slug"), params.get("quantity"));
+  return checkout(request, env, params.get("slug"), params.get("quantity"), params.get("drinks"));
 };
 
-async function checkout(request: Request, env: Env, slug: unknown, qty: unknown): Promise<Response> {
+async function checkout(request: Request, env: Env, slug: unknown, qty: unknown, choice: unknown = null): Promise<Response> {
   const product = products.find((p) => p.slug === slug && p.active);
   if (!product) return new Response("That item is not available.", { status: 404 });
   const quantity = Math.min(Math.max(parseInt(String(qty ?? "1"), 10) || 1, 1), 20);
 
   const origin = new URL(request.url).origin;
   const night = product.event === "time-machine" ? nightOf() : null;
+  // The five potions come as cocktails or mocktails (picked on the page).
+  const drinks = night && /potions|both/.test(product.slug) && (choice === "cocktails" || choice === "mocktails") ? choice : "";
   const params = new URLSearchParams({
     mode: "payment",
     success_url: night
-      ? `${origin}/timetravelers/?paid=${night}&session_id={CHECKOUT_SESSION_ID}`
+      ? `https://bandturo.com/timetravelers/?paid=${night}&session_id={CHECKOUT_SESSION_ID}`
       : `${origin}/checkout/success/?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: sameOriginReferer(request, origin) ?? (night ? `${origin}/timetravelers/` : `${origin}/product/${product.slug}/`),
+    cancel_url: sameOriginReferer(request, origin) ?? (night ? "https://bandturo.com/timetravelers/" : `${origin}/product/${product.slug}/`),
     "line_items[0][quantity]": String(quantity),
     "line_items[0][price_data][currency]": product.currency,
     "line_items[0][price_data][unit_amount]": String(product.priceCents),
-    "line_items[0][price_data][product_data][name]": night ? `${product.name} · ${nightLabel(night)}` : product.name,
+    "line_items[0][price_data][product_data][name]": night ? `${product.name}${drinks ? ` (${drinks})` : ""} · ${nightLabel(night)}` : product.name,
     "line_items[0][price_data][product_data][metadata][sku]": product.sku,
     "metadata[sku]": product.sku,
     "metadata[site]": "martingawlakcompany.com",
@@ -47,6 +49,10 @@ async function checkout(request: Request, env: Env, slug: unknown, qty: unknown)
     params.set("metadata[event_date]", night);
     params.set("payment_intent_data[metadata][event_date]", night);
     params.set("payment_intent_data[metadata][sku]", product.sku);
+    if (drinks) {
+      params.set("metadata[drinks]", drinks);
+      params.set("payment_intent_data[metadata][drinks]", drinks);
+    }
   }
   if (product.summary) params.set("line_items[0][price_data][product_data][description]", product.summary);
   if (product.image) params.set("line_items[0][price_data][product_data][images][0]", `${origin}${product.image}`);
