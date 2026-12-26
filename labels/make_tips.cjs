@@ -3,6 +3,8 @@
 // with a much larger, detailed gold ornament as the bottom border.
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 const [,,outF='tips_labels.pdf',TEXT='TIPS']=process.argv;
+// LAYOUT=half: two half-page portrait labels (5.5 x 8.5 in) per landscape letter sheet
+const HALF=process.env.LAYOUT==='half',COLS=HALF?2:4,ROWS=HALF?1:2,CW=11/COLS,CH=8.5/ROWS,PAD=HALF?.4:.25;
 const font=fs.readFileSync(path.join(__dirname,'Oswald-SemiBold.ttf')).toString('base64');
 const f=n=>n.toFixed(1),D='#6b4e12',LT='#fbefc0';
 
@@ -101,16 +103,16 @@ const html=`<!DOCTYPE html><html><head><style>
 @font-face{font-family:L;src:url(data:font/ttf;base64,${font});font-weight:100 900}
 @page{size:11in 8.5in;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
-.page{width:11in;height:8.5in;display:grid;grid-template-columns:repeat(4,2.75in);grid-template-rows:repeat(2,4.25in);overflow:hidden}
-.cell{display:flex;flex-direction:column;align-items:center;padding:.25in;border:0.5px dashed #bbb}
+.page{width:11in;height:8.5in;display:grid;grid-template-columns:repeat(${COLS},${CW}in);grid-template-rows:repeat(${ROWS},${CH}in);overflow:hidden}
+.cell{display:flex;flex-direction:column;align-items:center;padding:${PAD}in;border:0.5px dashed #bbb}
 .txt{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
 .txt span{font-family:L;font-weight:400;letter-spacing:.04em;line-height:1.1;white-space:nowrap;display:inline-block}
 .orn{width:100%;height:auto;display:block;flex:none}
-</style></head><body><div class="page">${cell.repeat(8)}</div></body></html>`;
+</style></head><body><div class="page">${cell.repeat(COLS*ROWS)}</div></body></html>`;
 (async()=>{
-  const b=await chromium.launch(),p=await b.newPage();
+  const b=await chromium.launch(),p=await b.newPage({viewport:{width:1056,height:816}});
   await p.setContent(html);await p.evaluate(()=>document.fonts.ready);
-  await p.evaluate(()=>{for(const t of document.querySelectorAll('.txt')){const s=t.querySelector('span');let fs=120;
+  await p.evaluate(()=>{for(const t of document.querySelectorAll('.txt')){const s=t.querySelector('span');let fs=400;
     const ok=()=>{s.style.fontSize=fs+'pt';return s.offsetWidth<=t.clientWidth&&s.offsetHeight<=t.clientHeight*.9};while(fs>10&&!ok())fs--}});
   // rainbow outline text as vector paths (as in make_labels.cjs)
   await p.addScriptTag({path:require.resolve('opentype.js/dist/opentype.min.js')});
@@ -125,7 +127,5 @@ const html=`<!DOCTYPE html><html><head><style>
       s.replaceWith(svg)}},font);
   await p.pdf({path:outF,width:'11in',height:'8.5in',printBackground:true,margin:{top:0,right:0,bottom:0,left:0}});
   await p.screenshot({path:outF.replace(/\.pdf$/,'.png'),clip:{x:0,y:0,width:1056,height:816}});
-  await p.setViewportSize({width:1056,height:816});await p.evaluate(()=>document.body.style.zoom=3);
-  await p.screenshot({path:outF.replace(/\.pdf$/,'_closeup.png'),clip:{x:0,y:0,width:792,height:1224}});
-  await b.close();console.log('8 labels ->',outF);
+  await b.close();console.log(COLS*ROWS,'labels ->',outF);
 })();
