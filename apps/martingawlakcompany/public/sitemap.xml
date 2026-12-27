@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://martingawlakcompany.com/</loc></url>
   <url><loc>https://martingawlakcompany.com/marketing/</loc></url>
   <url><loc>https://martingawlakcompany.com/services/</loc></url>
@@ -14,5 +14,23 @@
   <url><loc>https://martingawlakcompany.com/rainbowgun/</loc></url>
   <url><loc>https://martingawlakcompany.com/staff/</loc></url>
   <url><loc>https://martingawlakcompany.com/contact/</loc></url>
-  <url><loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/</loc></url>
+  <url><loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/</loc>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/fort-pierce-cigar-lounge-humidors-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/cigar-lounge-leather-recliners-fort-pierce-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/arturo-fuente-h-upmann-undercrown-cigars-fort-pierce-516.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/fort-pierce-smoke-shop-cigar-lounge-front-window-887.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/cigar-lounge-zebra-chairs-fort-pierce-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/premium-cigar-humidors-fort-pierce-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/choosing-a-cigar-fort-pierce-smoke-shop-1506.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/disposable-vapes-e-cigs-fort-pierce-smoke-shop-1018.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/gold-glass-hookah-fort-pierce-smoke-shop-1546.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/adalya-hookah-tobacco-shisha-fort-pierce-947.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/raw-pre-rolled-cones-rolling-papers-fort-pierce-1441.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/glass-bongs-water-pipes-fort-pierce-smoke-shop-948.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/colorful-glass-pipes-fort-pierce-1081.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/zigzag-water-pipes-fort-pierce-529.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/glass-hand-pipes-fort-pierce-smoke-shop-1321.webp</image:loc></image:image>
+    <image:image><image:loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/arcade-building-fort-pierce-smoke-shop-entrance-1600.webp</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/img/fort-pierce-cigar-lounge-video-wide.jpg</video:thumbnail_loc><video:title>Inside the Fort Pierce Smoke Shop &amp; Cigar Lounge</video:title><video:description>Inside the Fort Pierce cigar lounge: guests relax in leather recliners beside tall humidors, a man in a hat sits at the table with a cigar and coffee, and cars pass the front window. Silent.</video:description><video:content_loc>https://martingawlakcompany.com/fort-pierce-cigar-lounge/fort-pierce-cigar-lounge-video-wide.mp4</video:content_loc><video:duration>7</video:duration></video:video>
+  </url>
 </urlset>
