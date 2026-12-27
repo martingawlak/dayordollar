@@ -16,5 +16,7 @@ export interface Env extends SsoEnv {
   DESK_ADMINS?: string;
   /** The Range Desk's drawings. Unset: the page keeps them in the browser only. */
   DESK?: KVNamespace;
+  /** Signups from the cigar lounge page (functions/lounge-lib.ts). */
+  LOUNGE?: D1Database;
   MAILER: { contact(m: { name: string; email: string; phone: string; message: string }): Promise<boolean> };
 }

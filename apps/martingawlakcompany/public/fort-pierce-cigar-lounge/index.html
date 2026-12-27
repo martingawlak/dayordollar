@@ -106,13 +106,13 @@ p{max-width:58ch;text-wrap:pretty}
 
 /* Photos */
 .pics{padding:0 var(--gut);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(.6rem,1.2vw,1.1rem)}
-.pics figure{display:grid;grid-template-rows:1fr auto;min-width:0}
+.pics figure{display:grid;grid-template-rows:1fr;min-width:0}
 .pics img{width:100%;height:0;min-height:100%;object-fit:cover}
 .pics .p1{grid-column:1/8}.pics .p2{grid-column:8/13}.pics .p3{grid-column:1/5}.pics .p4{grid-column:5/13}
 .pics .p1 img,.pics .p4 img{height:auto;min-height:0;aspect-ratio:3/2}.pics .p4 img{aspect-ratio:1.85}
-figcaption{padding:.55rem 0 .7rem;font-size:1.0625rem;line-height:1.35;color:var(--muted)}
-figcaption b{color:var(--cream);margin-right:.35em}
-.room figcaption{padding:.8rem var(--gut) 1.2rem}
+/* Captions are for screen readers and search, not shown */
+figure{position:relative}
+figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .store img{object-position:50% 20%}
 .pics.lounge{padding-top:clamp(1rem,3vw,3rem);padding-bottom:clamp(1rem,3vw,3rem)}
 .pics.store{padding-bottom:clamp(.6rem,1.2vw,1.1rem)}
@@ -123,6 +123,19 @@ figcaption b{color:var(--cream);margin-right:.35em}
 .thanks{text-align:center;padding:clamp(4.5rem,10vw,8.5rem) var(--gut)}
 .thanks .pct{font:400 clamp(4rem,13vw,10rem)/1 var(--disp);color:var(--brass);max-width:none}
 .thanks p{margin:1rem auto 0;font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.4}
+
+/* Updates */
+.upd{background:var(--oxblood);padding:clamp(3.5rem,8vw,7rem) var(--gut);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2.5rem clamp(3rem,8vw,8rem);align-items:start}
+.upd .say{margin-top:1rem;font:400 1.35rem/1.35 var(--disp);color:var(--brass)}
+.upd form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem}
+.upd label{display:grid;gap:.3rem;font-weight:700}
+.upd input{width:100%;min-height:3.1rem;padding:.5rem .8rem;border:1px solid #b08a5a;border-radius:0;background:var(--ink);color:var(--cream);font:inherit;font-weight:400}
+.upd .btn{justify-content:center;cursor:pointer;font:inherit;font-weight:700}
+.upd .full{grid-column:1/-1}
+.upd small{color:#ead9c6;font-size:1rem;line-height:1.45}
+.upd .hp{position:absolute;left:-9999px}
+.upd output{font-weight:700;color:var(--brass)}
+.upd output:empty{display:none}
 
 /* Visit */
 .visit{position:relative;isolation:isolate}
@@ -150,8 +163,7 @@ footer .w{color:var(--cream);font-weight:700}
   .pics{grid-template-columns:1fr 1fr}
   .pics .p1,.pics .p4{grid-column:1/-1}.pics .p2,.pics .p3{grid-column:auto}.pics .p3{order:1}.pics .p4{order:2}
   .pics .p2 img,.pics .p3 img{height:auto;min-height:0;aspect-ratio:3/4}
-  .pics figure{grid-template-rows:auto 1fr}
-  figcaption b{display:block}
+  .upd{grid-template-columns:minmax(0,1fr)}
   .visit .photo{height:auto;aspect-ratio:4/3}
   .visit .txt{grid-template-columns:minmax(0,1fr)}
 }
@@ -301,6 +313,23 @@ footer .w{color:var(--cream);font-weight:700}
   <p>For all first responders and veterans.</p>
 </section>
 
+<section class="upd" id="updates">
+  <div>
+    <h2>Get Limited Updates</h2>
+    <p class="say">We don't spam.</p>
+  </div>
+  <form id="upd" method="post" action="/api/lounge-updates">
+    <label>First name <input name="first_name" autocomplete="given-name" maxlength="80"></label>
+    <label>Last name <input name="last_name" autocomplete="family-name" maxlength="80"></label>
+    <label class="full">Email <input name="email" type="email" autocomplete="email" maxlength="320"></label>
+    <label class="full">Mobile number <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="hp" aria-hidden="true">Company <input name="company" tabindex="-1" autocomplete="off"></label>
+    <button class="btn fill full" type="submit">Sign me up</button>
+    <output class="full" id="updmsg"></output>
+    <small class="full">For ages 21 and up. By signing up, you agree to get marketing emails or texts from Fort Pierce Smoke Shop &amp; Cigar Lounge at the contacts you enter. You don't have to sign up to buy anything. Message and data rates may apply. Reply STOP to end texts. <a href="/privacy/#lounge">Privacy</a></small>
+  </form>
+</section>
+
 <section class="visit" id="visit">
   <img class="photo" src="img/arcade-building-fort-pierce-smoke-shop-entrance-1600.webp" srcset="img/arcade-building-fort-pierce-smoke-shop-entrance-800.webp 800w, img/arcade-building-fort-pierce-smoke-shop-entrance-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="The arched entrance of the Arcade Building on US Highway 1 in Fort Pierce at night, with the smoke shop windows lit beyond it" loading="lazy">
   <div class="txt">
@@ -332,6 +361,18 @@ footer .w{color:var(--cream);font-weight:700}
   b.addEventListener('click',function(){stopped=!stopped;show();if(stopped)v.pause();else play()});
   tall.addEventListener('change',load);
   b.hidden=false;show();load();
+})();
+(function(){
+  var f=document.getElementById('upd'),m=document.getElementById('updmsg'),b=f.querySelector('button');
+  var ok="You're on the list. Thank you.",bad="Sorry, that didn't save. Please try again or call 772-834-1114.";
+  var q=new URLSearchParams(location.search).get('updates');
+  if(q)m.textContent=q==='ok'?ok:q==='check'?'Please check your email or phone number and try again.':bad;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();b.disabled=true;m.textContent='';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{accept:'application/json'}})
+      .then(function(r){return r.json()}).then(function(r){m.textContent=r.error||ok;if(!r.error)f.reset()})
+      .catch(function(){m.textContent=bad}).then(function(){b.disabled=false});
+  });
 })();
 </script>
 </body>
