@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fort Pierce Smoke Shop & Cigar Lounge | Downtown Fort Pierce, Florida</title>
-<meta name="description" content="A cigar lounge and smoke shop in the Arcade Building, downtown Fort Pierce. Walk-up humidors, leather recliners, a 75-inch TV, beer and wine. Open daily from 10 AM. Parking in rear.">
+<title>Cigar Lounge &amp; Smoke Shop in Fort Pierce, FL | Fort Pierce Smoke Shop</title>
+<meta name="description" content="A cigar lounge and smoke shop in the Arcade Building, downtown Fort Pierce. Walk-up humidors, leather recliners, a 75-inch TV, beer and wine. Open late daily.">
 <link rel="canonical" href="https://martingawlakcompany.com/fort-pierce-cigar-lounge/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fort Pierce Smoke Shop & Cigar Lounge">
@@ -99,9 +99,9 @@ p{max-width:58ch;text-wrap:pretty}
 
 /* Shop side */
 .shop{padding:clamp(4.5rem,10vw,9rem) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:3rem clamp(3rem,8vw,8rem);align-items:center}
-.shop dl{margin-top:2.2rem;display:grid;gap:1.4rem}
-.shop dt{font:400 1.35rem/1.25 var(--disp);color:var(--slate)}
-.shop dd{margin:.2rem 0 0;max-width:46ch;color:#ddceb6}
+.shop .cats{margin-top:2.2rem;display:grid;gap:1.4rem}
+.shop .cats h3{color:var(--slate)}
+.shop .cats p{margin:.2rem 0 0;max-width:46ch;color:#ddceb6}
 .shop .photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 
 /* Photos */
@@ -121,7 +121,7 @@ figcaption b{font-weight:400;color:var(--cream);margin-right:.3em}
 
 /* Thanks */
 .thanks{text-align:center;padding:clamp(4.5rem,10vw,8.5rem) var(--gut)}
-.thanks .pct{font:400 clamp(4rem,13vw,10rem)/1 var(--disp);color:var(--brass);max-width:none}
+.thanks .pct{margin-top:1rem;font:400 clamp(4rem,13vw,10rem)/1 var(--disp);color:var(--brass);max-width:none}
 .thanks p{margin:1rem auto 0;font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.4}
 
 /* Updates */
@@ -143,7 +143,7 @@ figcaption b{font-weight:400;color:var(--cream);margin-right:.3em}
 .visit .txt{background:var(--paper);color:#2a1a10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 3rem;padding:clamp(2.75rem,5vw,4.5rem) var(--gut)}
 .visit h2{grid-column:1/-1}
 .visit address{font-style:normal}
-.visit strong{display:block;font:400 1.35rem/1.3 var(--disp);margin-bottom:.35rem}
+.visit h3{line-height:1.3;margin-bottom:.35rem}
 .visit a{font-weight:700;display:inline-block;padding:.3rem 0}
 
 footer{padding:2.75rem var(--gut) 3.25rem;color:var(--muted);font-size:1rem;display:grid;gap:.7rem}
@@ -183,7 +183,7 @@ footer .w{color:var(--cream);font-weight:700}
   <video id="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
   <div class="hero-in">
     <h1>
-      <img class="mark" src="brand/fort-pierce-smoke-shop-cigar-lounge-logo.svg" width="900" height="720" alt="Fort Pierce Smoke Shop Cigar Lounge">
+      <img class="mark" src="brand/fort-pierce-smoke-shop-cigar-lounge-logo.svg" width="900" height="720" alt="Fort Pierce Smoke Shop &amp; Cigar Lounge">
     </h1>
     <p>Good cigars and a deep chair in the Arcade Building, downtown Fort Pierce. Open late every day from 10 AM.</p>
     <div class="acts">
@@ -261,13 +261,13 @@ footer .w{color:var(--cream);font-weight:700}
 <section class="shop">
   <div>
     <h2>The smoke shop side</h2>
-    <dl>
-      <div><dt>Vapes and e-cigs</dt><dd>Disposables and devices, in a long list of flavors.</dd></div>
-      <div><dt>Hookah</dt><dd>Hookahs and hookah tobacco. Ask to see one up close.</dd></div>
-      <div><dt>Papers and cones</dt><dd>RAW papers, tips and pre-rolled cones.</dd></div>
-      <div><dt>Glass</dt><dd>Bongs and pipes, from everyday pieces to showpieces.</dd></div>
-      <div><dt>Munchies</dt><dd>Chips, candy and other snacks by the lounge.</dd></div>
-    </dl>
+    <div class="cats">
+      <div><h3>Vapes and e-cigs</h3><p>Disposables and devices, in a long list of flavors.</p></div>
+      <div><h3>Hookah</h3><p>Hookahs and hookah tobacco. Ask to see one up close.</p></div>
+      <div><h3>Papers and cones</h3><p>RAW papers, tips and pre-rolled cones.</p></div>
+      <div><h3>Glass</h3><p>Bongs and pipes, from everyday pieces to showpieces.</p></div>
+      <div><h3>Munchies</h3><p>Chips, candy and other snacks by the lounge.</p></div>
+    </div>
   </div>
   <img class="photo" src="img/choosing-a-cigar-fort-pierce-smoke-shop-1506.webp" srcset="img/choosing-a-cigar-fort-pierce-smoke-shop-800.webp 800w, img/choosing-a-cigar-fort-pierce-smoke-shop-1506.webp 1506w" sizes="(max-width:820px) 90vw, 40vw" width="1506" height="1674" alt="A man in a Fort Pierce Smoke Shop shirt sits in a leather recliner, looking over a cigar" loading="lazy">
 </section>
@@ -311,7 +311,7 @@ footer .w{color:var(--cream);font-weight:700}
 </section>
 
 <section class="thanks">
-  <p class="pct">5% off</p>
+  <h2 class="pct">5% off</h2>
   <p>For all first responders and veterans.</p>
 </section>
 
@@ -336,10 +336,10 @@ footer .w{color:var(--cream);font-weight:700}
   <img class="photo" src="img/arcade-building-fort-pierce-smoke-shop-entrance-1600.webp" srcset="img/arcade-building-fort-pierce-smoke-shop-entrance-800.webp 800w, img/arcade-building-fort-pierce-smoke-shop-entrance-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="The arched entrance of the Arcade Building on US Highway 1 in Fort Pierce at night, with the smoke shop windows lit beyond it" loading="lazy">
   <div class="txt">
     <h2>Find us in the Arcade Building</h2>
-    <address><strong>Address</strong>101 N US Hwy 1, Suite 124<br>Fort Pierce, Florida 34950<br><a href="https://www.google.com/maps/dir/?api=1&destination=101+N+US+Hwy+1+Suite+124+Fort+Pierce+FL+34950">Get directions</a></address>
-    <div><strong>Hours</strong><p>Sunday to Thursday<br>10 AM to 10 PM</p><p style="margin-top:.5rem">Friday and Saturday<br>10 AM to 11 PM</p></div>
-    <div><strong>Parking in rear</strong><p>Park behind the building, or walk in off the sidewalk on US 1. Look for the neon in the window.</p></div>
-    <div><strong>Call ahead</strong><p>Ask what is in the humidors today.</p><a href="tel:+17728341114">772-834-1114</a></div>
+    <address><h3>Address</h3>101 N US Hwy 1, Suite 124<br>Fort Pierce, Florida 34950<br><a href="https://www.google.com/maps/dir/?api=1&destination=101+N+US+Hwy+1+Suite+124+Fort+Pierce+FL+34950">Get directions</a></address>
+    <div><h3>Hours</h3><p>Sunday to Thursday<br>10 AM to 10 PM</p><p style="margin-top:.5rem">Friday and Saturday<br>10 AM to 11 PM</p></div>
+    <div><h3>Parking in rear</h3><p>Park behind the building, or walk in off the sidewalk on US 1. Look for the neon in the window.</p></div>
+    <div><h3>Call ahead</h3><p>Ask what is in the humidors today.</p><a href="tel:+17728341114">772-834-1114</a></div>
   </div>
 </section>
 </main>
