@@ -108,6 +108,10 @@ p{max-width:58ch;text-wrap:pretty}
 .pics .p3{grid-column:1/5}.pics .p4{grid-column:5/13;aspect-ratio:1.85}
 .pics>img{min-height:0}
 
+.pics.lounge{padding-top:clamp(1rem,3vw,3rem);padding-bottom:clamp(1rem,3vw,3rem)}
+.glass .photo{filter:saturate(.94) sepia(.06)}
+.glass .p3{object-position:0 50%}
+
 /* Thanks */
 .thanks{text-align:center;padding:clamp(4.5rem,10vw,8.5rem) var(--gut)}
 .thanks .pct{font:400 clamp(4rem,13vw,10rem)/1 var(--disp);color:var(--brass);max-width:none}
@@ -195,6 +199,13 @@ footer .w{color:var(--cream);font-weight:700}
   </div>
 </section>
 
+<section class="pics lounge" aria-label="Photos of the lounge">
+  <img class="photo p1" src="img/recliners-1600.webp" srcset="img/recliners-800.webp 800w, img/recliners-1600.webp 1600w" sizes="(max-width:820px) 90vw, 55vw" alt="Leather recliners around a glass table with bowls of mixed nuts" loading="lazy">
+  <img class="photo p2" src="img/fuente-1600.webp" srcset="img/fuente-800.webp" alt="Open boxes of Arturo Fuente and H. Upmann cigars behind the humidor glass" loading="lazy">
+  <img class="photo p3" src="img/window-1600.webp" srcset="img/window-800.webp 800w, img/window-1600.webp 1600w" sizes="(max-width:820px) 45vw, 40vw" alt="Looking into the lounge through the front window at night" loading="lazy">
+  <img class="photo p4" src="img/zebra-1600.webp" srcset="img/zebra-800.webp 800w, img/zebra-1600.webp 1600w" sizes="(max-width:820px) 90vw, 55vw" alt="Two carved wood chairs in zebra print beside a glass table" loading="lazy">
+</section>
+
 <section class="hum">
   <img class="photo" src="img/humidors-1600.webp" srcset="img/humidors-800.webp 800w, img/humidors-1600.webp 1600w" sizes="(max-width:820px) 100vw, 52vw" width="1600" height="1104" alt="Two glass-front humidors full of open cigar boxes, with a brass cart of cut glasses between them" loading="lazy">
   <div class="txt">
@@ -222,11 +233,11 @@ footer .w{color:var(--cream);font-weight:700}
   <img class="photo" src="img/host-1600.webp" srcset="img/host-800.webp 800w, img/host-1600.webp 1600w" sizes="(max-width:820px) 90vw, 40vw" width="1506" height="1674" alt="A man in a Fort Pierce Smoke Shop shirt sits in a leather recliner, looking over a cigar" loading="lazy">
 </section>
 
-<section class="pics" aria-label="Photos of the lounge">
-  <img class="photo p1" src="img/recliners-1600.webp" srcset="img/recliners-800.webp 800w, img/recliners-1600.webp 1600w" sizes="(max-width:820px) 90vw, 55vw" alt="Leather recliners around a glass table with bowls of mixed nuts" loading="lazy">
-  <img class="photo p2" src="img/fuente-1600.webp" srcset="img/fuente-800.webp" alt="Open boxes of Arturo Fuente and H. Upmann cigars behind the humidor glass" loading="lazy">
-  <img class="photo p3" src="img/window-1600.webp" srcset="img/window-800.webp 800w, img/window-1600.webp 1600w" sizes="(max-width:820px) 45vw, 40vw" alt="Looking into the lounge through the front window at night" loading="lazy">
-  <img class="photo p4" src="img/zebra-1600.webp" srcset="img/zebra-800.webp 800w, img/zebra-1600.webp 1600w" sizes="(max-width:820px) 90vw, 55vw" alt="Two carved wood chairs in zebra print beside a glass table" loading="lazy">
+<section class="pics glass" aria-label="Photos of the smoke shop">
+  <img class="photo p1" src="img/glass-shelf-1600.webp" srcset="img/glass-shelf-800.webp 800w, img/glass-shelf-1600.webp 1600w" sizes="(max-width:820px) 90vw, 55vw" alt="Tall blown-glass water pipes in blue, red, yellow and green on glass shelves" loading="lazy">
+  <img class="photo p2" src="img/glass-pipes-1600.webp" srcset="img/glass-pipes-800.webp 800w, img/glass-pipes-1600.webp 1600w" sizes="(max-width:820px) 90vw, 40vw" alt="Round glass pipes in bright colors and swirls, seen from above" loading="lazy">
+  <img class="photo p3" src="img/glass-bends-1600.webp" srcset="img/glass-bends-800.webp 800w, img/glass-bends-1600.webp 1600w" sizes="(max-width:820px) 90vw, 32vw" alt="Zigzag water pipes in green, yellow and red beside an iridescent one" loading="lazy">
+  <img class="photo p4" src="img/glass-spoons-1600.webp" srcset="img/glass-spoons-800.webp 800w, img/glass-spoons-1600.webp 1600w" sizes="(max-width:820px) 90vw, 60vw" alt="Two rows of striped and swirled glass hand pipes in the display case" loading="lazy">
 </section>
 
 <section class="thanks">
