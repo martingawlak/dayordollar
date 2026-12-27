@@ -155,15 +155,15 @@ footer .w{color:var(--cream);font-weight:700}
 
 <header class="hero">
   <picture>
-    <source media="(max-width:820px) and (orientation:portrait)" srcset="img/lounge-film-tall-3.jpg">
-    <img src="img/lounge-film-wide-3.jpg" alt="" width="1600" height="900" fetchpriority="high">
+    <source media="(max-width:820px) and (orientation:portrait)" srcset="img/lounge-film-tall-4.jpg">
+    <img src="img/lounge-film-wide-4.jpg" alt="" width="1600" height="900" fetchpriority="high">
   </picture>
   <video id="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
   <div class="hero-in">
     <h1>
       <img class="mark" src="brand/logo-dark-bg.svg" width="900" height="720" alt="Fort Pierce Smoke Shop Cigar Lounge">
     </h1>
-    <p>Good cigars and a deep chair in the Arcade Building, downtown Fort Pierce. Open every day from 10 AM.</p>
+    <p>Good cigars and a deep chair in the Arcade Building, downtown Fort Pierce. Open late every day from 10 AM.</p>
     <div class="acts">
       <a class="btn fill" href="https://www.google.com/maps/dir/?api=1&destination=101+N+US+Hwy+1+Suite+124+Fort+Pierce+FL+34950">Get directions</a>
       <a class="btn" href="tel:+17728341114">Call 772-834-1114</a>
@@ -179,9 +179,9 @@ footer .w{color:var(--cream);font-weight:700}
 <section class="room" id="room">
   <div class="txt">
     <h2>Pick a cigar, pick a chair, stay a while.</h2>
-    <p>The lounge sits right behind the front window, under the chandelier. Choose from the humidors, settle into the leather and put your feet up. The smoke shop is a few steps away in the same room.</p>
+    <p>The lounge sits right behind the front window, under the chandelier. Choose from the humidors, settle into the leather and put your feet up. The smoke shop is a few steps away.</p>
   </div>
-  <img class="photo" src="img/lounge-1600.webp" srcset="img/lounge-800.webp 800w, img/lounge-1600.webp 1600w" sizes="100vw" width="1600" height="828" alt="The lounge at night: a cream leather chair, a hammered metal table, bowls of nuts and two tall mahogany humidors" loading="lazy">
+  <img class="photo" src="img/lounge-1600.webp" srcset="img/lounge-800.webp 800w, img/lounge-1600.webp 1600w" sizes="100vw" width="1600" height="828" alt="The lounge at night: a cream leather chair, a hammered metal table, bowls of nuts and tall mahogany humidors" loading="lazy">
 </section>
 
 <section class="relax">
@@ -210,7 +210,7 @@ footer .w{color:var(--cream);font-weight:700}
 <section class="hum">
   <img class="photo" src="img/humidors-1600.webp" srcset="img/humidors-800.webp 800w, img/humidors-1600.webp 1600w" sizes="(max-width:820px) 100vw, 52vw" width="1600" height="1104" alt="Two glass-front humidors full of open cigar boxes, with a brass cart of cut glasses between them" loading="lazy">
   <div class="txt">
-    <h2>Two tall humidors, open boxes, no rush.</h2>
+    <h2>Tall humidors, open boxes, no rush.</h2>
     <p>Names you know next to ones worth meeting. On the shelves now:</p>
     <ul class="names">
       <li>Arturo Fuente</li><li>Romeo y Julieta</li><li>H. Upmann</li><li>Undercrown</li><li>Erez</li><li>Rey de Cedro</li>
@@ -279,7 +279,7 @@ footer .w{color:var(--cream);font-weight:700}
   var stopped=calm;
   function show(){b.setAttribute('aria-pressed',String(stopped));b.setAttribute('aria-label',stopped?'Play background video':'Pause background video')}
   function play(){var p=v.play();if(p)p.catch(function(){stopped=true;show()})}
-  function load(){v.src=tall.matches?'lounge-film-tall-3.mp4':'lounge-film-wide-3.mp4';if(!stopped)play()}
+  function load(){v.src=tall.matches?'lounge-film-tall-4.mp4':'lounge-film-wide-4.mp4';if(!stopped)play()}
   v.muted=true;
   v.addEventListener('playing',function(){v.hidden=false});
   b.addEventListener('click',function(){stopped=!stopped;show();if(stopped)v.pause();else play()});
