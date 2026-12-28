@@ -132,6 +132,7 @@ figcaption b{font-weight:400;color:var(--cream);margin-right:.3em}
 .upd input{width:100%;min-height:3.1rem;padding:.5rem .8rem;border:1px solid #b08a5a;border-radius:0;background:var(--ink);color:var(--cream);font:inherit;font-weight:400}
 .upd .btn{justify-content:center;cursor:pointer;font:inherit;font-weight:700}
 .upd .full{grid-column:1/-1}
+.upd .ok{margin-top:-.75rem;font-size:1rem;color:#ead9c6}
 .upd .hp{position:absolute;left:-9999px}
 .upd output{font-weight:700;color:var(--brass)}
 .upd output:empty{display:none}
@@ -324,7 +325,8 @@ footer .w{color:var(--cream);font-weight:700}
     <label>First name <input name="first_name" autocomplete="given-name" maxlength="80"></label>
     <label>Last name <input name="last_name" autocomplete="family-name" maxlength="80"></label>
     <label class="full">Email <input name="email" type="email" autocomplete="email" maxlength="320"></label>
-    <label class="full">Mobile number <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="full">Mobile number <input name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="textsok"></label>
+    <p class="full ok" id="textsok">Occasional texts ok.</p>
     <label class="hp" aria-hidden="true">Company <input name="company" tabindex="-1" autocomplete="off"></label>
     <button class="btn fill full" type="submit">Join</button>
     <output class="full" id="updmsg"></output>

@@ -6,7 +6,7 @@
 export interface Signup { first: string; last: string; email: string; phone: string }
 
 /** What the form said when they signed up, kept with each signup. If the form's words change, change these too. */
-export const FORM_WORDS = ["Get Limited Updates", "We don't spam."];
+export const FORM_WORDS = ["Get Limited Updates", "We don't spam.", "Occasional texts ok."];
 export const CONSENT = `Signed up on the form that said: ${FORM_WORDS.join(" ")}`;
 
 const text = (v: unknown, max: number): string =>
