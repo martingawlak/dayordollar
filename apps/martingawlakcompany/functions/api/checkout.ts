@@ -3,7 +3,7 @@ import products from "../../src/data/products.json";
 import type { Env } from "../env";
 import { customerForAccount } from "../../src/lib/stripe";
 import { addTax } from "../../src/lib/tax";
-import { nightLabel, nightOf } from "../../src/lib/thursday";
+import { NO_COVER, nightLabel, nightOf } from "../../src/lib/thursday";
 
 /** Fort Pierce sales tax, 7%. bandturo.com/timetravelers/ shows the same total (its CONFIG.tax). */
 const NIGHT_TAX_BPS = 700;
@@ -33,6 +33,8 @@ async function checkout(request: Request, env: Env, slug: unknown, qty: unknown,
 
   const origin = new URL(request.url).origin;
   const night = product.event === "time-machine" ? nightOf() : null;
+  // No cover that night: nobody is charged for entry, even from an old link. The page offers the potions.
+  if (night && NO_COVER.includes(night) && product.slug !== "time-machine-potions") return Response.redirect("https://bandturo.com/timetravelers/", 303);
   // The five potions come as cocktails or mocktails (picked on the page).
   const drinks = night && /potions|both/.test(product.slug) && (choice === "cocktails" || choice === "mocktails") ? choice : "";
   const params = new URLSearchParams({

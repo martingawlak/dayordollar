@@ -60,6 +60,12 @@ const run = async (env: Record<string, string>, signedIn: boolean) => {
   await (onRequestGet as any)({ request: new Request("https://martingawlakcompany.com/api/checkout?slug=time-machine-both&drinks=mocktails&quantity=3"), env: { STRIPE_SECRET_KEY: "sk_test", SESSION_SECRET: SECRET } });
   const b = seen.at(-1)!.body;
   ok(b.get("line_items[0][price_data][unit_amount]") === "2000" && b.get("line_items[1][price_data][unit_amount]") === "420" && b.get("line_items[1][quantity]") === "1" && b.get("metadata[tax_cents]") === "420", "Time Machine: 7% tax on its own line");
+  const RealDate = Date, at = Date.parse("2027-05-05T16:00:00Z");
+  globalThis.Date = class extends RealDate { constructor(...a: any[]) { super(...((a.length ? a : [at]) as [any])); } static now() { return at; } } as any;
+  const buy = async (slug: string) => { seen.length = 0; const r = await (onRequestGet as any)({ request: new Request("https://martingawlakcompany.com/api/checkout?quantity=1&slug=" + slug), env: { STRIPE_SECRET_KEY: "sk_test", SESSION_SECRET: SECRET } }); return { to: r.headers.get("location"), asked: seen.length }; };
+  const e = await buy("time-machine-entry"), both = await buy("time-machine-both"), po = await buy("time-machine-potions");
+  globalThis.Date = RealDate;
+  ok([e, both].every((x) => x.asked === 0 && x.to === "https://bandturo.com/timetravelers/") && po.asked === 1, "no-cover night: entry isn't sold, potions are");
   ok(!(await run({}, false)).session!.has("line_items[1][quantity]"), "other products: no tax line");
 }
 console.log(failed ? `\n${failed} failed` : "\nall passed");
