@@ -11,7 +11,7 @@ import type { Env } from "../env";
 const BANDTURO = "https://bandturo.com";
 const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-interface Show { slug: string; title: string; when: string; place: string; price_cents: number; on_sale: boolean; image: string }
+interface Show { slug: string; title: string; when: string; place: string; price_cents: number; /** sales tax in hundredths of a percent: 700 is 7% */ tax_bps?: number; on_sale: boolean; image: string }
 
 const stripe = async (env: Env, path: string, body?: URLSearchParams): Promise<any> => {
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions" + path, {
@@ -30,6 +30,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!/^[a-z0-9_-]{1,80}$/.test(slug) || !/^[A-Za-z0-9]{16}$/.test(code) || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) return json({ error: "Bad request" }, 400);
   const show = await fetch(`${BANDTURO}/shows/${slug}/info.json`).then((r) => (r.ok ? (r.json() as Promise<Show>) : null)).catch(() => null);
   if (!show || !show.on_sale || !Number.isInteger(show.price_cents) || show.price_cents < 100) return json({ error: "That show is not on sale." }, 404);
+  const bps = Number.isInteger(show.tax_bps) && show.tax_bps! > 0 && show.tax_bps! <= 2000 ? show.tax_bps! : 0;
+  const tax = Math.round((show.price_cents * quantity * bps) / 10000);
   const params = new URLSearchParams({
     mode: "payment",
     success_url: `${BANDTURO}/shows/ticket/${code}/`,
@@ -43,7 +45,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     "line_items[0][price_data][product_data][description]": `${show.when} · ${show.place}`.slice(0, 500),
   });
   if (show.image.startsWith(BANDTURO + "/")) params.set("line_items[0][price_data][product_data][images][0]", show.image);
-  for (const [k, v] of Object.entries({ kind: "bandturo-show", site: "bandturo.com", show: slug, code, quantity: String(quantity) })) {
+  if (tax) {
+    params.set("line_items[1][quantity]", "1");
+    params.set("line_items[1][price_data][currency]", "usd");
+    params.set("line_items[1][price_data][unit_amount]", String(tax));
+    params.set("line_items[1][price_data][product_data][name]", `Sales tax (${bps / 100}%)`);
+  }
+  for (const [k, v] of Object.entries({ kind: "bandturo-show", site: "bandturo.com", show: slug, code, quantity: String(quantity), tax_cents: String(tax) })) {
     params.set(`metadata[${k}]`, v);
     params.set(`payment_intent_data[metadata][${k}]`, v);
   }
