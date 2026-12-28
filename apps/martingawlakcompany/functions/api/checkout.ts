@@ -2,7 +2,11 @@ import { getSessionUser } from "@mgc/sso";
 import products from "../../src/data/products.json";
 import type { Env } from "../env";
 import { customerForAccount } from "../../src/lib/stripe";
+import { addTax } from "../../src/lib/tax";
 import { nightLabel, nightOf } from "../../src/lib/thursday";
+
+/** Fort Pierce sales tax, 7%. bandturo.com/timetravelers/ shows the same total (its CONFIG.tax). */
+const NIGHT_TAX_BPS = 700;
 
 /**
  * POST /api/checkout  (form fields: slug, quantity)
@@ -46,6 +50,7 @@ async function checkout(request: Request, env: Env, slug: unknown, qty: unknown,
     "metadata[site]": "martingawlakcompany.com",
   });
   if (night) {
+    params.set("metadata[tax_cents]", String(addTax(params, product.priceCents * quantity, NIGHT_TAX_BPS)));
     params.set("metadata[event_date]", night);
     params.set("payment_intent_data[metadata][event_date]", night);
     params.set("payment_intent_data[metadata][sku]", product.sku);

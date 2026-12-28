@@ -7,7 +7,7 @@
  * Run (from this folder): npx tsx test/checkout.test.ts
  */
 import { SignJWT } from "jose";
-import { onRequestPost } from "../functions/api/checkout";
+import { onRequestGet, onRequestPost } from "../functions/api/checkout";
 import products from "../src/data/products.json";
 
 let failed = 0;
@@ -54,6 +54,13 @@ const run = async (env: Record<string, string>, signedIn: boolean) => {
   const c = await run({ STRIPE_SHARED_CUSTOMER: "1" }, true);
   customersAllowed = true;
   ok(c.res.status === 303 && c.session!.get("customer_email") === "ann@example.com" && !c.session!.has("customer"), "flag on but the key can't reach Customers: checks out by email, as today");
+}
+{
+  seen.length = 0;
+  await (onRequestGet as any)({ request: new Request("https://martingawlakcompany.com/api/checkout?slug=time-machine-both&drinks=mocktails&quantity=3"), env: { STRIPE_SECRET_KEY: "sk_test", SESSION_SECRET: SECRET } });
+  const b = seen.at(-1)!.body;
+  ok(b.get("line_items[0][price_data][unit_amount]") === "2000" && b.get("line_items[1][price_data][unit_amount]") === "420" && b.get("line_items[1][quantity]") === "1" && b.get("metadata[tax_cents]") === "420", "Time Machine: 7% tax on its own line");
+  ok(!(await run({}, false)).session!.has("line_items[1][quantity]"), "other products: no tax line");
 }
 console.log(failed ? `\n${failed} failed` : "\nall passed");
 process.exit(failed ? 1 : 0);

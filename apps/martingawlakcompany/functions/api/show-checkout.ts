@@ -1,4 +1,5 @@
 import type { Env } from "../env";
+import { addTax } from "../../src/lib/tax";
 
 /**
  * Card checkout for shows sold on bandturo.com/shows/<slug>/. Bandturo's server calls this; it holds no Stripe key.
@@ -31,7 +32,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const show = await fetch(`${BANDTURO}/shows/${slug}/info.json`).then((r) => (r.ok ? (r.json() as Promise<Show>) : null)).catch(() => null);
   if (!show || !show.on_sale || !Number.isInteger(show.price_cents) || show.price_cents < 100) return json({ error: "That show is not on sale." }, 404);
   const bps = Number.isInteger(show.tax_bps) && show.tax_bps! > 0 && show.tax_bps! <= 2000 ? show.tax_bps! : 0;
-  const tax = Math.round((show.price_cents * quantity * bps) / 10000);
   const params = new URLSearchParams({
     mode: "payment",
     success_url: `${BANDTURO}/shows/ticket/${code}/`,
@@ -45,12 +45,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     "line_items[0][price_data][product_data][description]": `${show.when} · ${show.place}`.slice(0, 500),
   });
   if (show.image.startsWith(BANDTURO + "/")) params.set("line_items[0][price_data][product_data][images][0]", show.image);
-  if (tax) {
-    params.set("line_items[1][quantity]", "1");
-    params.set("line_items[1][price_data][currency]", "usd");
-    params.set("line_items[1][price_data][unit_amount]", String(tax));
-    params.set("line_items[1][price_data][product_data][name]", `Sales tax (${bps / 100}%)`);
-  }
+  const tax = addTax(params, show.price_cents * quantity, bps);
   for (const [k, v] of Object.entries({ kind: "bandturo-show", site: "bandturo.com", show: slug, code, quantity: String(quantity), tax_cents: String(tax) })) {
     params.set(`metadata[${k}]`, v);
     params.set(`payment_intent_data[metadata][${k}]`, v);
