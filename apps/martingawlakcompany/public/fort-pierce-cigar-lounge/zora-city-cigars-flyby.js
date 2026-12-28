@@ -20,11 +20,13 @@
   /* Sound: only for people who already have the page's music on. */
   var ac = null, button = document.getElementById('pause'), song = document.getElementById('song');
   function soundOn() { return button && button.dataset.on === '1' && song && !song.paused; }
-  if (button) button.addEventListener('click', function () { // phones only allow sound that starts from a tap
+  function wake() { // phones only allow sound that starts from a tap
     var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
     if (!ac) ac = new A();
     if (button.dataset.on === '1') ac.resume(); else ac.suspend();
-  });
+  }
+  if (button) button.addEventListener('click', wake);
+  document.addEventListener('songstart', wake);
   function score(ac, out, t0) { // whoosh passing left to right, ember crackle, glitter chimes
     var rate = ac.sampleRate, n = Math.round(rate * FLIGHT), buf = ac.createBuffer(1, n, rate), d = buf.getChannelData(0), i, low = 0;
     for (i = 0; i < n; i++) { low = 0.96 * low + 0.04 * (Math.random() * 2 - 1); d[i] = low * 4; }

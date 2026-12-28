@@ -354,7 +354,8 @@ footer .w{color:var(--cream);font-weight:700}
 
 <script>
 (function(){
-  // One button for the film and the music. The film starts by itself; browsers hold sound until the button is pressed.
+  // One button for the film and the music. The film starts by itself. Most browsers hold sound until the
+  // visitor taps, so if the song can't start on load it starts with the first tap or key press anywhere.
   var v=document.getElementById('film'),a=document.getElementById('song'),b=document.getElementById('pause');
   var tall=matchMedia('(max-width:820px) and (orientation:portrait)'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,on=false;
   function show(){b.dataset.on=on?'1':'0';b.setAttribute('aria-label',on?'Pause music and video':'Play music'+(still?' and video':''))}
@@ -363,13 +364,21 @@ footer .w{color:var(--cream);font-weight:700}
   function load(){v.src=tall.matches?'fort-pierce-cigar-lounge-video-tall.mp4':'fort-pierce-cigar-lounge-video-wide.mp4';film()}
   v.muted=true;
   v.addEventListener('playing',function(){v.hidden=false});
+  var firsts=['click','touchend','keydown'];
+  function done(){firsts.forEach(function(e){document.removeEventListener(e,first,true)})}
+  function first(e){
+    if(on){done();return}
+    if(e.target.closest&&e.target.closest('a,#pause'))return; // links leave the page; the button does its own thing
+    a.volume=.6;var p=a.play();if(p)p.then(function(){done();on=true;show();document.dispatchEvent(new Event('songstart'))},function(){});
+  }
   b.addEventListener('click',function(){
+    done();
     if(on){on=false;still=true;a.pause();v.pause();show()}
     else{still=false;film();song()}
   });
   document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause();else if(on)song()});
   tall.addEventListener('change',load);
-  b.hidden=false;show();load();if(!still)song();
+  b.hidden=false;show();load();if(!still){song();firsts.forEach(function(e){document.addEventListener(e,first,true)})}
 })();
 (function(){
   var f=document.getElementById('upd'),m=document.getElementById('updmsg'),b=f.querySelector('button');
