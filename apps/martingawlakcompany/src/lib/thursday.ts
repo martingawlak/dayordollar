@@ -6,6 +6,7 @@
  */
 const ZONE = "America/New_York";
 const CUTOFF_MINUTES = 90; // 1:30 AM Friday
+const FIRST = "2027-01-07"; // the first night: nothing earlier is sold
 
 /** The Thursday being sold at `now`, as YYYY-MM-DD in Fort Pierce. */
 export function nightOf(now: Date = new Date()): string {
@@ -18,7 +19,8 @@ export function nightOf(now: Date = new Date()): string {
   let ahead = (4 - dow + 7) % 7; // days until Thursday (0 on Thursday)
   if (dow === 5 && minutes < CUTOFF_MINUTES) ahead = -1; // Thursday night, still going
   const day = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day) + ahead));
-  return day.toISOString().slice(0, 10);
+  const night = day.toISOString().slice(0, 10);
+  return night < FIRST ? FIRST : night;
 }
 
 /** "Thu, Jan 7" for a YYYY-MM-DD night. */

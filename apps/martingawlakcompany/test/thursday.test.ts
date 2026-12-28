@@ -11,11 +11,12 @@ let failed = 0;
 const ok = (cond: unknown, what: string) => { if (cond) console.log("✓ " + what); else { failed++; console.log("✗ " + what); } };
 const at = (iso: string) => nightOf(new Date(iso));
 
-ok(at("2026-12-28T15:00:00Z") === "2026-12-31", "Monday: that week's Thursday");
-ok(at("2026-12-31T23:30:00Z") === "2026-12-31", "Thursday 6:30 PM: tonight");
-ok(at("2027-01-01T06:29:00Z") === "2026-12-31", "Friday 1:29 AM: still Thursday night");
-ok(at("2027-01-01T06:30:00Z") === "2027-01-07", "Friday 1:30 AM: next Thursday");
-ok(at("2026-12-31T05:00:00Z") === "2026-12-31", "Thursday 12 AM: that day");
+ok(at("2026-12-28T15:00:00Z") === "2027-01-07", "before the first night: Jan 7");
+ok(at("2027-01-11T15:00:00Z") === "2027-01-14", "Monday: that week's Thursday");
+ok(at("2027-01-14T23:30:00Z") === "2027-01-14", "Thursday 6:30 PM: tonight");
+ok(at("2027-01-15T06:29:00Z") === "2027-01-14", "Friday 1:29 AM: still Thursday night");
+ok(at("2027-01-15T06:30:00Z") === "2027-01-21", "Friday 1:30 AM: next Thursday");
+ok(at("2027-01-14T05:00:00Z") === "2027-01-14", "Thursday 12 AM: that day");
 ok(at("2027-07-09T05:00:00Z") === "2027-07-08", "summer time: Friday 1 AM EDT is still Thursday night");
 ok(at("2027-07-09T05:30:00Z") === "2027-07-15", "summer time: Friday 1:30 AM EDT rolls over");
 ok(nightLabel("2026-12-31") === "Thu, Dec 31", "label");
