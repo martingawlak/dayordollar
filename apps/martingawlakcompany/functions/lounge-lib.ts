@@ -5,9 +5,9 @@
  */
 export interface Signup { first: string; last: string; email: string; phone: string }
 
-/** What people agree to, kept with each signup. The same words are on the page: change both together. */
-export const CONSENT =
-  "By signing up, you agree to get marketing emails or texts from Fort Pierce Smoke Shop & Cigar Lounge at the contacts you enter. You don't have to sign up to buy anything. Message and data rates may apply. Reply STOP to end texts.";
+/** What the form said when they signed up, kept with each signup. If the form's words change, change these too. */
+export const FORM_WORDS = ["Get Limited Updates", "We don't spam."];
+export const CONSENT = `Signed up on the form that said: ${FORM_WORDS.join(" ")}`;
 
 const text = (v: unknown, max: number): string =>
   (typeof v === "string" ? v : "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, max);

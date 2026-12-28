@@ -30,7 +30,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
 
   const { results } = await env.LOUNGE.prepare("SELECT * FROM signups ORDER BY id DESC").all<Row>();
   if (url.searchParams.has("csv")) {
-    const lines = [["First name", "Last name", "Email", "Phone", "Signed up", "Agreed to"], ...results.map((r) => [r.first_name, r.last_name, r.email, showPhone(r.phone), r.created_at, r.consent])];
+    const lines = [["First name", "Last name", "Email", "Phone", "Signed up", "Form wording"], ...results.map((r) => [r.first_name, r.last_name, r.email, showPhone(r.phone), r.created_at, r.consent])];
     return new Response("\ufeff" + lines.map((l) => l.map(csvCell).join(",")).join("\r\n"), {
       headers: { ...PRIVATE, "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="cigar-lounge-signups.csv"' },
     });

@@ -4,7 +4,7 @@
  * Run (from this folder): npx tsx test/lounge.test.ts
  */
 import { readFileSync } from "node:fs";
-import { CONSENT, csvCell, readSignup, showPhone } from "../functions/lounge-lib";
+import { FORM_WORDS, csvCell, readSignup, showPhone } from "../functions/lounge-lib";
 
 let failed = 0;
 const ok = (cond: unknown, what: string) => { if (cond) console.log("✓ " + what); else { failed++; console.log("✗ " + what); } };
@@ -18,5 +18,5 @@ ok(read({ first_name: "Pat" }).error, "a name alone is refused: no way to reach 
 ok(showPhone("7725550142") === "772-555-0142" && showPhone("") === "", "phone shown with dashes");
 ok(csvCell('=1+"2"') === `"'=1+""2"""`, "a formula in a name is harmless in the spreadsheet");
 const page = readFileSync(new URL("../public/fort-pierce-cigar-lounge/index.html", import.meta.url), "utf8").replace(/&amp;/g, "&");
-ok(page.includes(CONSENT), "the page shows the same wording that is kept as consent");
+ok(FORM_WORDS.every((w) => page.includes(w)), "the page shows the same words that are kept with each signup");
 if (failed) process.exit(1);
