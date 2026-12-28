@@ -8,8 +8,8 @@ const ZONE = "America/New_York";
 const CUTOFF_MINUTES = 90; // 1:30 AM Friday
 const FIRST = "2027-01-07"; // the first night: nothing earlier is sold
 
-/** Concert nights with no cover: entry is not sold, only potions. Same dates as bandturo.com (src/weekly.ts). */
-export const NO_COVER = ["2027-02-18", "2027-05-06"];
+/** Nights when the cover is a concert's ticket: entry is not sold here, only potions. Same dates as bandturo.com (src/weekly.ts). */
+export const CONCERT_NIGHTS = ["2027-02-18", "2027-05-06"];
 
 /** The Thursday being sold at `now`, as YYYY-MM-DD in Fort Pierce. */
 export function nightOf(now: Date = new Date()): string {

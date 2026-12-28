@@ -65,7 +65,7 @@ const run = async (env: Record<string, string>, signedIn: boolean) => {
   const buy = async (slug: string) => { seen.length = 0; const r = await (onRequestGet as any)({ request: new Request("https://martingawlakcompany.com/api/checkout?quantity=1&slug=" + slug), env: { STRIPE_SECRET_KEY: "sk_test", SESSION_SECRET: SECRET } }); return { to: r.headers.get("location"), asked: seen.length }; };
   const e = await buy("time-machine-entry"), both = await buy("time-machine-both"), po = await buy("time-machine-potions");
   globalThis.Date = RealDate;
-  ok([e, both].every((x) => x.asked === 0 && x.to === "https://bandturo.com/timetravelers/") && po.asked === 1, "no-cover night: entry isn't sold, potions are");
+  ok([e, both].every((x) => x.asked === 0 && x.to === "https://bandturo.com/timetravelers/") && po.asked === 1, "concert night: entry isn't sold, potions are");
   ok(!(await run({}, false)).session!.has("line_items[1][quantity]"), "other products: no tax line");
 }
 console.log(failed ? `\n${failed} failed` : "\nall passed");
