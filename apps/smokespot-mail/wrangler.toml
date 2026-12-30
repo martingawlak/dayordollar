@@ -1,0 +1,18 @@
+# Receives mail for smokespot@martingawlakcompany.com, keeps it, and forwards a copy.
+# Read it at martingawlakcompany.com/smokespot (apps/martingawlakcompany/functions/smokespot.ts).
+# Cloudflare sends the mail here by a routing rule on the domain (Email > Email Routing > Routing rules):
+#   smokespot@martingawlakcompany.com -> Send to a Worker -> smokespot-mail
+# Tables: apps/martingawlakcompany/migrations/smokespot-mail.sql
+name = "smokespot-mail"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+FORWARD_TO = "martingawlak@gmail.com" # a verified destination address in Email Routing
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cigar-lounge-updates"
+database_id = "f720dc43-437b-4390-a743-0ad6a7ca4370"
