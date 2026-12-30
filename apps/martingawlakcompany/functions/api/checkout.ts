@@ -2,7 +2,11 @@ import { getSessionUser } from "@mgc/sso";
 import products from "../../src/data/products.json";
 import type { Env } from "../env";
 import { customerForAccount } from "../../src/lib/stripe";
-import { nightLabel, nightOf } from "../../src/lib/thursday";
+import { addTax } from "../../src/lib/tax";
+import { CONCERT_NIGHTS, nightLabel, nightOf } from "../../src/lib/thursday";
+
+/** Fort Pierce sales tax, 7%. bandturo.com/timetravelers/ shows the same total (its CONFIG.tax). */
+const NIGHT_TAX_BPS = 700;
 
 /**
  * POST /api/checkout  (form fields: slug, quantity)
@@ -29,6 +33,8 @@ async function checkout(request: Request, env: Env, slug: unknown, qty: unknown,
 
   const origin = new URL(request.url).origin;
   const night = product.event === "time-machine" ? nightOf() : null;
+  // The cover that night is the concert's ticket, so entry isn't sold, even from an old link. The page points to the show.
+  if (night && CONCERT_NIGHTS.includes(night) && product.slug !== "time-machine-potions") return Response.redirect("https://bandturo.com/timetravelers/", 303);
   // The five potions come as cocktails or mocktails (picked on the page).
   const drinks = night && /potions|both/.test(product.slug) && (choice === "cocktails" || choice === "mocktails") ? choice : "";
   const params = new URLSearchParams({
@@ -46,6 +52,7 @@ async function checkout(request: Request, env: Env, slug: unknown, qty: unknown,
     "metadata[site]": "martingawlakcompany.com",
   });
   if (night) {
+    params.set("metadata[tax_cents]", String(addTax(params, product.priceCents * quantity, NIGHT_TAX_BPS)));
     params.set("metadata[event_date]", night);
     params.set("payment_intent_data[metadata][event_date]", night);
     params.set("payment_intent_data[metadata][sku]", product.sku);
