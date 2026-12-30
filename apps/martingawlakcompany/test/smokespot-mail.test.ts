@@ -1,14 +1,14 @@
 /**
- * The smokespot@ inbox end to end: mail in (apps/smokespot-mail), then the page (functions/smokespot.ts), on a
+ * The smokespot@ inbox end to end: mail in (apps/smokespot-mail), then the page (functions/smokespot-mail.ts), on a
  * real local D1. No network.
  *
- * Run (from this folder): npx tsx test/smokespot.test.ts
+ * Run (from this folder): npx tsx test/smokespot-mail.test.ts
  */
 import { readFileSync } from "node:fs";
 import { SignJWT } from "jose";
 import { getPlatformProxy } from "wrangler";
 import receiver from "../../smokespot-mail/src/index";
-import { onRequest } from "../functions/smokespot";
+import { onRequest } from "../functions/smokespot-mail";
 
 let failed = 0;
 const ok = (cond: unknown, what: string) => { if (cond) console.log("✓ " + what); else { failed++; console.log("✗ " + what); } };
@@ -40,7 +40,7 @@ const SECRET = "test-session-secret-test-session-secret";
 const cookie = async (email: string) => "__Host-mgc_session=" + await new SignJWT({ user: { id: email, email } }).setProtectedHeader({ alg: "HS256" }).setExpirationTime("1h").sign(new TextEncoder().encode(SECRET));
 const ADMIN = await cookie("hello@martingawlakcompany.com"), MEMBER = await cookie("ann@example.com");
 const O = "https://martingawlakcompany.com";
-const go = (q: string, c?: string, init: RequestInit = {}) => (onRequest as any)({ request: new Request(O + "/smokespot" + q, { ...init, headers: { ...(c ? { cookie: c } : {}), ...(init.headers as object) } }), env: { SESSION_SECRET: SECRET, SSO_ISSUER: "", SSO_CLIENT_ID: "", SSO_CLIENT_SECRET: "", DESK_ADMINS: "hello@martingawlakcompany.com", LOUNGE: DB } }) as Promise<Response>;
+const go = (q: string, c?: string, init: RequestInit = {}) => (onRequest as any)({ request: new Request(O + "/smokespot-mail" + q, { ...init, headers: { ...(c ? { cookie: c } : {}), ...(init.headers as object) } }), env: { SESSION_SECRET: SECRET, SSO_ISSUER: "", SSO_CLIENT_ID: "", SSO_CLIENT_SECRET: "", DESK_ADMINS: "hello@martingawlakcompany.com", LOUNGE: DB } }) as Promise<Response>;
 
 ok((await go("")).status === 302, "not signed in: sent to sign in");
 for (const q of ["", "?id=1", "?file=1"]) ok((await go(q, MEMBER)).status === 404, `another member: Not found ${q}`);

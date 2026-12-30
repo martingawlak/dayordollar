@@ -1,4 +1,4 @@
--- Mail to smokespot@martingawlakcompany.com. Written by apps/smokespot-mail, read at /smokespot (functions/smokespot.ts).
+-- Mail to smokespot@martingawlakcompany.com. Written by apps/smokespot-mail, read at /smokespot-mail (functions/smokespot-mail.ts).
 CREATE TABLE IF NOT EXISTS mail (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   received_at TEXT NOT NULL,

@@ -3,7 +3,7 @@ import { isDeskAdmin } from "./desk-lib";
 import type { Env } from "./env";
 
 /**
- * /smokespot: the inbox for smokespot@martingawlakcompany.com, for the same admins as the Range Desk
+ * /smokespot-mail: the inbox for smokespot@martingawlakcompany.com, for the same admins as the Range Desk
  * (DESK_ADMINS). apps/smokespot-mail saves the mail; tables in migrations/smokespot-mail.sql.
  *   GET  the list (?before=<id> for older)   ?id=<id> one message   ?file=<id> an attachment
  *   POST id + do=delete|unread
@@ -20,7 +20,7 @@ const size = (n: number) => (n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` 
 export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   const url = new URL(request.url);
   const user = await getSessionUser(request, env);
-  if (!user) return new Response(null, { status: 302, headers: { ...PRIVATE, location: `/auth/login?returnTo=${encodeURIComponent("/smokespot")}` } });
+  if (!user) return new Response(null, { status: 302, headers: { ...PRIVATE, location: `/auth/login?returnTo=${encodeURIComponent("/smokespot-mail")}` } });
   if (!isDeskAdmin(user, env)) return new Response("Not found", { status: 404, headers: PRIVATE });
   const db = env.LOUNGE;
   if (!db) return new Response("The inbox is not set up yet.", { status: 503, headers: PRIVATE });
@@ -33,7 +33,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     } else if (Number.isInteger(id) && form.get("do") === "unread") {
       await db.prepare("UPDATE mail SET is_read = 0 WHERE id = ?1").bind(id).run();
     }
-    return new Response(null, { status: 303, headers: { ...PRIVATE, location: "/smokespot" } });
+    return new Response(null, { status: 303, headers: { ...PRIVATE, location: "/smokespot-mail" } });
   }
   if (request.method !== "GET") return new Response("Not allowed.", { status: 405, headers: PRIVATE });
 
@@ -46,14 +46,14 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
 
   if (url.searchParams.has("id")) {
     const m = await db.prepare("SELECT * FROM mail WHERE id = ?1").bind(Number(url.searchParams.get("id"))).first<Mail>();
-    if (!m) return page("Not found", `<p><a class="b" href="/smokespot">Back to inbox</a></p><p>That message is gone.</p>`, 404);
+    if (!m) return page("Not found", `<p><a class="b" href="/smokespot-mail">Back to inbox</a></p><p>That message is gone.</p>`, 404);
     if (!m.is_read) await db.prepare("UPDATE mail SET is_read = 1 WHERE id = ?1").bind(m.id).run();
     const { results: files } = await db.prepare("SELECT id, name, size, data IS NOT NULL AS kept FROM mail_file WHERE mail_id = ?1 ORDER BY id").bind(m.id).all<File>();
     // The sender's HTML runs no scripts: the frame's sandbox and this page's content policy both forbid them.
     const body = m.html
       ? `<iframe title="Message" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" srcdoc="${esc(`<base target="_blank"><meta name="viewport" content="width=device-width"><style>body{margin:12px;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}</style>${m.html}`)}"></iframe>`
       : `<pre>${esc(m.text || "(No text in this message.)").replace(/https?:\/\/[^\s<>&]+(?:&#38;[^\s<>&]+)*/g, (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`)}</pre>`;
-    return page(m.subject || "(No subject)", `<p><a class="b" href="/smokespot">Back to inbox</a></p>
+    return page(m.subject || "(No subject)", `<p><a class="b" href="/smokespot-mail">Back to inbox</a></p>
 <h1>${esc(m.subject || "(No subject)")}</h1>
 <p class="who">${m.from_name ? `<b>${esc(m.from_name)}</b><br>` : ""}${esc(m.from_address)}<br><small>To ${esc(m.to_address)}, ${esc(when(m.received_at))}</small></p>
 ${m.copy_error ? `<p class="warn">Gmail did not accept a copy of this message: ${esc(m.copy_error)}</p>` : ""}
@@ -67,7 +67,7 @@ ${body}
   const unread = (await db.prepare("SELECT count(*) AS n FROM mail WHERE is_read = 0").first<{ n: number }>())!.n;
   const rows = results.slice(0, PAGE).map((m) => `<li class="${m.is_read ? "" : "new"}"><a href="?id=${m.id}"><span class="top"><b>${m.is_read ? "" : `<i>New</i> `}${esc(m.from_name || m.from_address)}</b><small>${esc(when(m.received_at))}</small></span><span>${esc(m.subject || "(No subject)")}</span><small class="cut">${esc(m.text.replace(/\s+/g, " "))}</small></a></li>`).join("\n");
   return page("Inbox", `<h1>Inbox</h1><p class="who">smokespot@martingawlakcompany.com, ${unread} unread. New mail shows up by itself.</p>
-<p><a class="b" href="/smokespot">Refresh</a></p>
+<p><a class="b" href="/smokespot-mail">Refresh</a></p>
 ${rows ? `<ul class="list">${rows}</ul>` : "<p>No mail yet.</p>"}
 ${results.length > PAGE ? `<p><a class="b" href="?before=${results[PAGE - 1].id}">Older mail</a></p>` : ""}`, 200, !url.searchParams.has("before"));
 };

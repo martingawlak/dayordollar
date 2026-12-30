@@ -1,5 +1,5 @@
 # Receives mail for smokespot@martingawlakcompany.com, keeps it, and forwards a copy.
-# Read it at martingawlakcompany.com/smokespot (apps/martingawlakcompany/functions/smokespot.ts).
+# Read it at martingawlakcompany.com/smokespot-mail (apps/martingawlakcompany/functions/smokespot-mail.ts). /smokespot itself is the shop staff app..
 # Cloudflare sends the mail here by a routing rule on the domain (Email > Email Routing > Routing rules):
 #   smokespot@martingawlakcompany.com -> Send to a Worker -> smokespot-mail
 # Tables: apps/martingawlakcompany/migrations/smokespot-mail.sql
