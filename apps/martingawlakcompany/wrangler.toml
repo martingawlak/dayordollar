@@ -36,3 +36,8 @@ entrypoint = "Members"
 binding = "LOUNGE"
 database_name = "cigar-lounge-updates"
 database_id = "f720dc43-437b-4390-a743-0ad6a7ca4370"
+
+# The radio station: songs as MP3 and library.json (functions/radio-lib.ts, scripts/radio/sync.py).
+[[r2_buckets]]
+binding = "RADIO"
+bucket_name = "mgc-radio"

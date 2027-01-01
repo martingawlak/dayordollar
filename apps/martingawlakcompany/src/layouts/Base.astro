@@ -1,6 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Radio from "../components/Radio.astro";
 import AboutThisPage from "../components/AboutThisPage.astro";
 import { aboutFor, type About } from "../lib/about";
 import "../styles/global.css";
@@ -53,5 +54,6 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     </main>
     {about && <AboutThisPage about={about} />}
     <Footer />
+    <Radio />
   </body>
 </html>
