@@ -18,7 +18,5 @@ export interface Env extends SsoEnv {
   DESK?: KVNamespace;
   /** Signups from the cigar lounge page (functions/lounge-lib.ts). */
   LOUNGE?: D1Database;
-  /** The radio's songs and song list (functions/radio-lib.ts, filled by scripts/radio/sync.py). Unset: no radio. */
-  RADIO?: R2Bucket;
   MAILER: { contact(m: { name: string; email: string; phone: string; message: string }): Promise<boolean> };
 }

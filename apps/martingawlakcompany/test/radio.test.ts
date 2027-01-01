@@ -2,7 +2,7 @@
  * The radio's programme: the same for everyone, never silent, songs overlapping under the ads. No network.
  * Run (from this folder): npx tsx test/radio.test.ts
  */
-import { CROSSFADE, hourAt, midnight, onNow, programme, type Library, type Song } from "../functions/radio-lib";
+import { CROSSFADE, hourAt, midnight, onNow, programme, type Library, type Song } from "../src/radio/programme";
 
 let failed = 0;
 const ok = (c: unknown, what: string) => { if (c) console.log("✓ " + what); else { failed++; console.log("✗ " + what); } };

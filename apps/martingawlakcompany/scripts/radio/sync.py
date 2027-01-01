@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 FOLDER = "1Pq8DEiC5kYhGx_omT8B9mQgdTcNT9OlS"
 ACCOUNT, BUCKET = "923d5f4feee48b70c60bf0e1e8d5a378", "mgc-radio"
-FADE = 5  # CROSSFADE in functions/radio-lib.ts
+FADE = 5  # CROSSFADE in src/radio/programme.ts
 AUDIO = (".mp3", ".wav", ".flac", ".m4a", ".aac", ".aif", ".aiff", ".ogg")
 R2 = f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/r2/buckets/{BUCKET}/objects/"
 
@@ -63,8 +63,8 @@ def describe(name, path):
     return dict(title=title, artist=artist, album=album, hour=hour, ad=ad)
 
 
-def cloud(method, key, data=None, kind="application/octet-stream"):
-    r = urllib.request.Request(R2 + key, data=data, method=method, headers={"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"], "Content-Type": kind})
+def cloud(method, key, data=None, kind="application/octet-stream", cache="public, max-age=31536000, immutable"):
+    r = urllib.request.Request(R2 + key, data=data, method=method, headers={"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"], "Content-Type": kind, "Cache-Control": cache})
     return urllib.request.urlopen(r, timeout=300).read()
 
 
@@ -156,7 +156,7 @@ def main():
         s = dict(id=k, title=d["title"], artist=d["artist"], album=d["album"], secs=length, **kept)
         if d["hour"] is not None: s["hour"] = d["hour"]
         lib["songs"].append(s)
-    cloud("PUT", "library.json", json.dumps(lib, ensure_ascii=False, indent=1).encode(), "application/json")
+    cloud("PUT", "library.json", json.dumps(lib, ensure_ascii=False, indent=1).encode(), "application/json", "no-cache")
     print(f"On the air: {len(lib['songs'])} songs, {sum(s['secs'] for s in lib['songs'])/3600:.1f} hours. Ads: {len(lib['ads'])}.")
     if failed: sys.exit("Not copied: " + ", ".join(failed))
 
